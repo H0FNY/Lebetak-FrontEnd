@@ -1,49 +1,69 @@
-<nav class="navbar navbar-custom navbar-expand-lg">
-    <div class="container-fluid px-4" style="max-width: 1280px;">
+<!-- Desktop Navigation - Top -->
+<nav class="bg-[#166aab] sticky top-0 z-50 shadow-lg hidden md:block">
+  <div class="container mx-auto px-4">
+    <div class="flex items-center justify-between h-16 relative">
+      
+      <!-- Left: Auth Buttons -->
+       <ul class="flex items-center space-x-4">
+  <li>
+    <a
+      routerLink="/login"
+      routerLinkActive="font-semibold"
+      class="text-white hover:text-blue-200 px-4 py-2 text-[18px]"
+    >
+      تسجيل الدخول
+    </a>
+  </li>
 
-        <div class="d-flex align-items-center me-auto"> 
-            
-            <a class="navbar-brand d-flex align-items-center" routerLink="/">
-                <img
-                    [src]="logoPath"
-                    [width]="logoWidth"
-                    class="me-2 rounded-circle"
-                    alt="Brand Logo" 
-                />
-                <span class="fs-4 fw-bold">لبيتك</span> 
-            </a>
+  <li>
+    <a
+      routerLink="/signup"
+      routerLinkActive="font-semibold"
+      class="bg-white text-[#166aab] hover:bg-blue-50 px-4 py-2 rounded-lg text-[18px]"
+    >
+      إنشاء حساب
+    </a>
+  </li>
+</ul>
 
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
-                <span class="navbar-toggler-icon"></span>
-            </button>
-        </div>
-        
-        <div class="collapse navbar-collapse" id="navbarNav">
-            <ul class="navbar-nav mx-auto mb-2 mb-lg-0 fw-normal">
-                <li class="nav-item">
-                    <a class="nav-link px-3 py-3" href="#">الرئيسية</a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link px-3 py-3" href="#">المختصين</a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link px-3 py-3" href="#">الشركات</a>
-                </li>
-            </ul>
-        </div>
-        
-        <div class="d-flex align-items-center ms-auto">
-            
-            <a href="#" class="link-login">
-                <i class="fas fa-arrow-left me-2"></i>
-                تسجيل الدخول
-            </a>
+      <ul class="absolute left-1/2 transform -translate-x-1/2 flex gap-8">
+  <li>
+    <a
+      routerLink="/"
+      routerLinkActive="active"
+      [routerLinkActiveOptions]="{ exact: true }"
+      class="text-white hover:text-blue-100 text-[20px]"
+    >
+      الرئيسية
+    </a>
+  </li>
 
-            <button class="btn btn-create-account rounded-pill" type="button">
-                <i class="fas fa-user-plus me-2"></i>
-                إنشاء حساب
-            </button>
-        </div>
+  <li>
+    <a
+      routerLink="/employees"
+      routerLinkActive="font-semibold"
+      class="text-white hover:text-blue-200 text-[20px]"
+    >
+      المختصين
+    </a>
+  </li>
 
+  <li>
+    <a
+      routerLink="/companies"
+      routerLinkActive="font-semibold"
+      class="text-white hover:text-blue-200 text-[20px]"
+    >
+      الشركات
+    </a>
+  </li>
+</ul>
+
+
+      <!-- Right: Logo -->
+      <div class="flex items-center">
+        <img src="../../../../assets/images/Lbetak_White.png" alt="logo" class="w-13 h-12 object-contain" />
+      </div>
     </div>
+  </div>
 </nav>

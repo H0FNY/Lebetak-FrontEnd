@@ -1,19 +1,10 @@
-.navbar-custom {
-    position: relative;
-    padding: 0; 
+:host {
+  display: block;
 }
-.navbar-center-links {
-    position: absolute;
-    top: 0;
-    left: 50%; 
-    transform: translateX(-50%); 
-    height: 100%; 
-    display: flex;
-    align-items: center; 
-}
-.navbar-center-links .navbar-nav {
-    display: flex;
-    flex-direction: row;
-    margin: 0; 
-    padding: 0;
+
+/* يمكنك تعديل ارتفاع الشريط العلوي إذا أردت */
+@media (min-width: 768px) {
+  nav > .container > div {
+    min-height: 64px;
+  }
 }
