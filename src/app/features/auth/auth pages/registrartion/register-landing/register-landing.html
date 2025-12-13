@@ -1,0 +1,88 @@
+<div class="min-h-screen relative flex items-center justify-center p-6 overflow-hidden bg-[#f8fafc]" dir="rtl">
+  <!-- Decorative Background Blobs -->
+  <div class="absolute top-0 left-0 w-96 h-96 bg-purple-200 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-blob"></div>
+  <div class="absolute top-0 right-0 w-96 h-96 bg-yellow-200 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-blob animation-delay-2000"></div>
+  <div class="absolute -bottom-8 left-20 w-96 h-96 bg-pink-200 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-blob animation-delay-4000"></div>
+
+  <div class="max-w-6xl w-full relative z-10">
+    <div class="text-center mb-16 space-y-4">
+      <span class="px-4 py-1.5 rounded-full bg-blue-50 text-blue-600 text-sm font-semibold tracking-wide uppercase border border-blue-100">
+        ابدأ رحلتك معنا
+      </span>
+      <h1 class="text-4xl md:text-5xl font-extrabold text-slate-900 tracking-tight">
+        انضم  <span class="bg-clip-text text-transparent bg-gradient-to-r from-blue-600 to-indigo-600">الينا</span>
+      </h1>
+      <p class="text-lg text-slate-500 max-w-2xl mx-auto">
+        سواء كنت تبحث عن عمل، تدير نشاطاً تجارياً، أو تحتاج إلى خدمة – لدينا تجربة مخصصة بانتظارك.
+      </p>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-8">
+      
+      <!-- Worker Card -->
+      <div 
+        (click)="navigateTo('worker')"
+        class="group relative bg-white/70 backdrop-blur-lg rounded-3xl p-8 border border-white/20 shadow-xl shadow-slate-200/50 hover:shadow-2xl hover:shadow-blue-500/20 transition-all duration-300 transform hover:-translate-y-2 cursor-pointer overflow-hidden"
+      >
+        <div class="absolute inset-0 bg-gradient-to-br from-blue-500/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
+        
+        <div class="relative z-10 flex flex-col items-center text-center h-full">
+          <div class="w-20 h-20 bg-gradient-to-br from-blue-500 to-indigo-600 rounded-2xl flex items-center justify-center text-4xl mb-6 shadow-lg shadow-blue-500/30 group-hover:scale-110 transition-transform duration-300">
+            <img [src]="workerImage()" alt="عامل" class="w-full h-full object-cover rounded-2xl">
+          </div>
+          <h3 class="text-2xl font-bold text-slate-800 mb-3 group-hover:text-blue-600 transition-colors">عامل ماهر</h3>
+          <p class="text-slate-500 leading-relaxed mb-6 flex-grow">
+            اعثر على وظائف موثوقة، اعرض خبراتك، وابنِ سمعتك المهنية.
+          </p>
+          <span class="text-blue-600 font-semibold group-hover:-translate-x-1 transition-transform inline-flex items-center">
+            سجل كعامل <span class="mr-2">←</span>
+          </span>
+        </div>
+      </div>
+
+      <!-- Owner Card (Featured) -->
+      <div 
+        (click)="navigateTo('owner')"
+        class="group relative bg-slate-900 rounded-3xl p-8 shadow-2xl shadow-slate-900/20 hover:shadow-purple-500/30 transition-all duration-300 transform hover:-translate-y-2 cursor-pointer overflow-hidden md:-mt-4 md:mb-4 border border-slate-700"
+      >
+        <div class="absolute top-0 right-0 -mr-16 -mt-16 w-64 h-64 bg-purple-500/10 rounded-full blur-3xl"></div>
+        <div class="absolute bottom-0 left-0 -ml-16 -mb-16 w-64 h-64 bg-indigo-500/10 rounded-full blur-3xl"></div>
+
+        <div class="relative z-10 flex flex-col items-center text-center h-full">
+          <div class="w-20 h-20 bg-gradient-to-br from-purple-500 to-pink-500 rounded-2xl flex items-center justify-center text-4xl mb-6 shadow-lg shadow-purple-500/30 group-hover:scale-110 transition-transform duration-300">
+             <img [src]="ownerImage()" alt="صاحب عمل" class="w-full h-full object-cover rounded-2xl">
+          </div>
+          <h3 class="text-2xl font-bold text-white mb-3 group-hover:text-purple-300 transition-colors">صاحب عمل</h3>
+          <p class="text-slate-300 leading-relaxed mb-6 flex-grow">
+            وسع نطاق وصولك، أدر خدماتك، وتواصل مع آلاف العملاء.
+          </p>
+          <span class="text-purple-300 font-semibold group-hover:-translate-x-1 transition-transform inline-flex items-center">
+            سجل كصاحب عمل <span class="mr-2">←</span>
+          </span>
+        </div>
+      </div>
+
+      <!-- User Card -->
+      <div 
+        (click)="navigateTo('user')"
+        class="group relative bg-white/70 backdrop-blur-lg rounded-3xl p-8 border border-white/20 shadow-xl shadow-slate-200/50 hover:shadow-2xl hover:shadow-emerald-500/20 transition-all duration-300 transform hover:-translate-y-2 cursor-pointer overflow-hidden"
+      >
+        <div class="absolute inset-0 bg-gradient-to-br from-emerald-500/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
+        
+        <div class="relative z-10 flex flex-col items-center text-center h-full">
+          <div class="w-20 h-20 bg-gradient-to-br from-emerald-400 to-teal-500 rounded-2xl flex items-center justify-center text-4xl mb-6 shadow-lg shadow-emerald-500/30 group-hover:scale-110 transition-transform duration-300">
+             <img [src]="userImage()" alt="مستخدم" class="w-full h-full object-cover rounded-2xl">
+          </div>
+          <h3 class="text-2xl font-bold text-slate-800 mb-3 group-hover:text-emerald-600 transition-colors">عميل</h3>
+          <p class="text-slate-500 leading-relaxed mb-6 flex-grow">
+            اكتشف أفضل المحترفين بالقرب منك وأنجز مهامك بكل سهولة.
+          </p>
+          <span class="text-emerald-600 font-semibold group-hover:-translate-x-1 transition-transform inline-flex items-center">
+            انضم كمستخدم <span class="mr-2">←</span>
+          </span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
