@@ -10,7 +10,7 @@ import { CommonModule } from '@angular/common';
   styleUrls: ['./register-landing.scss']
 })
 export class RegisterLandingComponent {
-  constructor(private router: Router) {}
+  constructor(private router: Router) {}  // i injected router to use it later on in my navigateTo function 
 
 readonly workerImage = signal('assets/images/worker.jpg');
 readonly ownerImage = signal('assets/images/ownerimage.png');

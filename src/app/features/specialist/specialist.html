@@ -1,0 +1,63 @@
+<div class="bg-gray-50 min-h-screen py-10" dir="rtl">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <h1 class="text-3xl font-bold text-gray-900 mb-10 text-right">
+      أفضل المختصين
+    </h1>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+      
+      @for (specialist of specialists; track specialist.id ?? $index) {
+        <div class="bg-white rounded-3xl shadow-lg overflow-hidden flex flex-col hover:shadow-xl transition-shadow duration-300">
+          <div class="p-4 text-center flex-1"> 
+            
+            <!-- the  image -->
+            <img
+              src="{{specialistImage()}}"
+              alt="محمد علي"
+              class="w-32 h-32 rounded-full mx-auto mb-3 object-cover border-6 border-blue-50 shadow-sm"
+            />
+
+            <!-- name and specialty -->
+            <h3 class="text-lg font-bold text-gray-900">محمد علي</h3>
+            <p class="text-sm text-gray-600 mt-1">مطور برمجيات</p> 
+
+            <!-- rating -->
+            <div class="flex items-center justify-center mt-2">
+              <div class="flex text-yellow-400 text-base">★★★★☆</div>
+              <span class="text-gray-800 font-medium mx-1 text-sm">4.8</span>
+              <span class="text-gray-500 text-xs">(89 مراجعة)</span>
+            </div>
+
+            <p class="text-gray-700 mt-3 flex items-center justify-center text-xs">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 ml-1 text-blue-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+              </svg>
+              مميز - أسوان
+            </p>
+
+            <!-- tags -->
+            <div class="flex justify-center gap-2 mt-4 flex-wrap">
+              <span class="bg-gray-100 text-gray-700 px-4 py-1.5 rounded-full text-xs font-medium">مراجع</span>
+              <span class="bg-gray-100 text-gray-700 px-4 py-1.5 rounded-full text-xs font-medium">مريضات</span>
+              <span class="bg-gray-100 text-gray-700 px-4 py-1.5 rounded-full text-xs font-medium">تكليفات</span>
+            </div>
+          </div>
+
+          <!--  smaller button -->
+          <div class="px-4 pb-4">
+            <button class="w-full bg-blue-700 hover:bg-blue-800 text-white font-medium py-2.5 rounded-2xl transition duration-200 text-base">
+              عرض الملف
+            </button>
+          </div>
+        </div>
+      } 
+        <!--  @empty is new control flow tells Angular what to display if the list is empty. -->
+      @empty {
+        <div class="col-span-full text-center py-12">
+          <p class="text-lg text-gray-600">لا يوجد مختصين حالياً</p>
+        </div>
+      }
+      
+    </div>
+  </div>
+</div>
