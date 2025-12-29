@@ -1,0 +1,91 @@
+<div class="min-h-screen bg-gray-50 py-12 px-4 sm:px-6 lg:px-8" dir="rtl">
+    <div class="max-w-5xl mx-auto">
+
+        <!-- Header Section -->
+        <div class="mb-10 text-center">
+            <h1 class="text-4xl font-extrabold text-gray-900 mb-2">عروضي</h1>
+            <p class="text-gray-500 text-lg">تتبع جميع العروض التي قمت بتقديمها وحالتها الحالية.</p>
+        </div>
+
+        @if (isLoading()) {
+        <div class="flex justify-center items-center py-20">
+            <div class="animate-spin rounded-full h-16 w-16 border-4 border-blue-100 border-t-blue-600"></div>
+        </div>
+        } @else if (error()) {
+        <div class="bg-red-50 border border-red-100 rounded-3xl p-8 text-center text-red-600 max-w-md mx-auto">
+            <p class="font-bold text-lg mb-4">{{ error() }}</p>
+            <button (click)="loadProposals()"
+                class="px-6 py-2 bg-white border border-red-200 rounded-xl hover:bg-red-50 transition-colors">
+                إعادة المحاولة
+            </button>
+        </div>
+        } @else if (proposals().length === 0) {
+        <div class="bg-white rounded-[2rem] p-16 text-center border border-dashed border-gray-300 shadow-sm">
+            <div class="bg-gray-50 w-24 h-24 rounded-full flex items-center justify-center mx-auto mb-6">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-12 w-12 text-gray-400" fill="none" viewBox="0 0 24 24"
+                    stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01" />
+                </svg>
+            </div>
+            <h3 class="text-xl font-bold text-gray-900 mb-2">لا توجد عروض مبادرة</h3>
+            <p class="text-gray-500 mb-8">ابدأ بتصفح الإعلانات المتاحة وتقديم عروضك الأولى.</p>
+            <a routerLink="/ads"
+                class="inline-flex items-center gap-2 px-8 py-3 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-2xl shadow-lg shadow-blue-600/20 transition-all transform hover:-translate-y-1">
+                تصفح الإعلانات
+            </a>
+        </div>
+        } @else {
+        <div class="grid gap-6">
+            @for (proposal of proposals(); track proposal.id) {
+            <div
+                class="bg-white rounded-[2rem] shadow-sm border border-gray-100 overflow-hidden hover:shadow-xl transition-all duration-300 group">
+                <div class="p-8">
+                    <div class="flex flex-col md:flex-row gap-8">
+
+                        <!-- Post Reference -->
+                        <div class="flex-1 space-y-4">
+                            <div class="flex justify-between items-start">
+                                <div class="space-y-1">
+                                    <span [class]="getStatusClass(proposal.is_Accepted)"
+                                        class="px-3 py-1 rounded-full text-xs font-bold inline-block mb-3">
+                                        {{ getStatusText(proposal.is_Accepted) }}
+                                    </span>
+                                    <p class="text-gray-400 text-xs font-medium uppercase tracking-wider">تاريخ التقديم:
+                                        {{ proposal.created_At | date:'dd/MM/yyyy HH:mm' }}</p>
+                                </div>
+                                <div class="text-left">
+                                    <p class="text-xs text-gray-400 uppercase font-bold mb-1">السعر المقترح</p>
+                                    <p class="text-2xl font-black text-blue-600 dir-ltr">
+                                        {{ proposal.price }}
+                                        <span class="text-sm font-medium">EGP</span>
+                                    </p>
+                                </div>
+                            </div>
+
+                            <div>
+                                <h4 class="text-lg font-bold text-gray-900 mb-2 line-clamp-1">تفاصيل العرض</h4>
+                                <p class="text-gray-600 leading-relaxed text-sm">
+                                    {{ proposal.description }}
+                                </p>
+                            </div>
+
+                            @if (proposal.images && proposal.images.length > 0) {
+                            <div class="flex flex-wrap gap-2 pt-2">
+                                @for (img of proposal.images; track img) {
+                                <div class="relative group/img">
+                                    <img [src]="img"
+                                        class="h-20 w-20 object-cover rounded-2xl border-2 border-gray-50 group-hover/img:border-blue-200 transition-colors cursor-zoom-in">
+                                </div>
+                                }
+                            </div>
+                            }
+                        </div>
+                    </div>
+                </div>
+            </div>
+            }
+        </div>
+        }
+    </div>
+</div>

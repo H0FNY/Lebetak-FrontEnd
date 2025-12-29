@@ -1,0 +1,227 @@
+<div class="min-h-screen bg-gray-50 py-8 px-4 sm:px-6 lg:px-8" dir="rtl">
+    <div class="max-w-7xl mx-auto">
+
+        <!-- Page Layout -->
+        <div class="flex flex-col lg:flex-row gap-8">
+
+            <!-- Sidebar (Filters) -->
+            <div class="w-full lg:w-1/4 space-y-6">
+                <!-- Header / Title for Mobile or small view -->
+                <div class="lg:hidden mb-4">
+                    <h1 class="text-2xl font-bold text-gray-900">الإعلانات</h1>
+                </div>
+
+                <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 sticky top-4">
+                    <h2 class="text-lg font-bold text-gray-900 mb-6 flex items-center gap-2">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-blue-600" fill="none"
+                            viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z" />
+                        </svg>
+                        الفرز والتصفية
+                    </h2>
+
+                    <div class="space-y-6">
+                        <!-- Search -->
+                        <div class="space-y-2">
+                            <label class="text-sm font-medium text-gray-700">بحث</label>
+                            <div class="relative group">
+                                <input type="text" [ngModel]="searchQuery()" (ngModelChange)="searchQuery.set($event)"
+                                    placeholder="بحث في الإعلانات..."
+                                    class="w-full text-gray-700 pl-4 pr-10 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:bg-white focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 transition-all outline-none">
+                                <div
+                                    class="absolute inset-y-0 right-0 pr-3 flex items-center pointer-events-none text-gray-400">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none"
+                                        viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                            d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                                    </svg>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Category Filter -->
+                        <div class="space-y-2">
+                            <label class="text-sm font-medium text-gray-700">التصنيف</label>
+                            <select [ngModel]="selectedCategory()" (ngModelChange)="selectedCategory.set($event)"
+                                class="w-full text-gray-700 px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:bg-white focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 transition-all outline-none cursor-pointer appearance-none">
+                                <option value="All">كل التصنيفات</option>
+                                @for (cat of categories(); track cat.id) {
+                                <option [value]="cat.name">{{ cat.name }}</option>
+                                }
+                            </select>
+                        </div>
+
+                        <!-- Urgency Filter -->
+                        <div class="space-y-2">
+                            <label class="text-sm font-medium text-gray-700">مستوى الأهمية</label>
+                            <select [ngModel]="selectedUrgency()" (ngModelChange)="selectedUrgency.set($event)"
+                                class="w-full text-gray-700 px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:bg-white focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 transition-all outline-none cursor-pointer appearance-none">
+                                <option value="All">كل المستويات</option>
+                                @for (urg of urgencyLevels(); track urg.id) {
+                                <option [value]="urg.title">{{ urg.title }}</option>
+                                }
+                            </select>
+                        </div>
+
+                        <button (click)="selectedCategory.set('All'); selectedUrgency.set('All'); searchQuery.set('')"
+                            class="w-full py-2 text-blue-600 font-bold hover:bg-blue-50 rounded-lg transition-colors text-sm">
+                            إعادة تعيين الفلاتر
+                        </button>
+
+                    </div>
+                </div>
+            </div>
+
+            <!-- Main Content (Cards) -->
+            <div class="w-full lg:w-3/4">
+
+                <!-- Header Banner (Desktop) -->
+                <div
+                    class="bg-gradient-to-r from-blue-600 to-indigo-700 rounded-3xl p-8 shadow-sm border border-gray-100 relative overflow-hidden mb-8 text-white hidden lg:block">
+                    <div class="relative z-10 flex justify-between items-center">
+                        <div>
+                            <h1 class="text-3xl font-bold mb-2">تصفح الإعلانات</h1>
+                            <p class="text-blue-100 text-lg opacity-90">فرص عمل وطلبات خدمات متنوعة بانتظارك</p>
+                        </div>
+                        <div class="bg-white/20 backdrop-blur-sm p-4 rounded-2xl border border-white/10">
+                            <div class="text-2xl font-bold">{{ filteredPosts().length }}</div>
+                            <div class="text-xs text-blue-100">إعلان متاح</div>
+                        </div>
+                    </div>
+                    <div
+                        class="absolute top-0 right-0 w-64 h-64 bg-white/10 rounded-full blur-3xl -translate-y-1/2 translate-x-1/3">
+                    </div>
+                    <div
+                        class="absolute bottom-0 left-0 w-40 h-40 bg-purple-500/20 rounded-full blur-3xl translate-y-1/2 -translate-x-1/3">
+                    </div>
+                </div>
+
+                <!-- Posts List -->
+                @if (isLoading()) {
+                <div class="flex justify-center items-center py-20 bg-white rounded-2xl border border-gray-100">
+                    <div class="animate-spin rounded-full h-12 w-12 border-4 border-blue-100 border-t-blue-600"></div>
+                </div>
+                } @else if (error()) {
+                <div class="bg-red-50 border border-red-100 rounded-2xl p-8 text-center text-red-600 font-bold">
+                    {{ error() }}
+                    <button (click)="loadInitialData()"
+                        class="block mx-auto mt-4 px-6 py-2 bg-white border border-red-200 rounded-lg hover:bg-red-50 text-red-700">المحاولة
+                        مرة أخرى</button>
+                </div>
+                } @else if (filteredPosts().length === 0) {
+                <div
+                    class="bg-white rounded-3xl p-16 text-center border border-gray-100 flex flex-col items-center justify-center h-96">
+                    <div class="w-24 h-24 bg-gray-50 rounded-full flex items-center justify-center mb-6">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-10 w-10 text-gray-400" fill="none"
+                            viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
+                        </svg>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-900 mb-2">لا توجد نتائج</h3>
+                    <p class="text-gray-500">حاول تغيير خيارات البحث أو الفلترة.</p>
+                </div>
+                } @else {
+                <div class="space-y-4">
+                    @for (post of filteredPosts(); track post.id) {
+                    <div
+                        class="bg-white rounded-2xl border border-gray-100 hover:shadow-md transition-all duration-300 overflow-hidden group flex flex-col sm:flex-row hover:border-blue-200">
+
+                        <!-- Right Side / Top: Client & Meta -->
+                        <div
+                            class="p-6 sm:w-1/4 sm:border-l sm:border-b-0 border-b border-gray-50 flex flex-row sm:flex-col items-center sm:items-start gap-4 sm:bg-gray-50/50">
+                            <div class="flex items-center gap-3 w-full">
+                                <img [src]="post.clientPicUrl || 'assets/images/user-placeholder.png'"
+                                    alt="{{post.clientName}}"
+                                    class="w-12 h-12 rounded-full object-cover border-2 border-white shadow-sm ring-2 ring-gray-100">
+                                <div class="min-w-0 flex-1">
+                                    <h4 class="font-bold text-gray-900 truncate text-sm sm:text-base">{{ post.clientName
+                                        }}</h4>
+                                    <div class="text-xs text-gray-500 mt-0.5 flex items-center gap-1">
+                                        <svg xmlns="http://www.w3.org/2000/svg" class="h-3 w-3" viewBox="0 0 20 20"
+                                            fill="currentColor">
+                                            <path fill-rule="evenodd"
+                                                d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z"
+                                                clip-rule="evenodd" />
+                                        </svg>
+                                        {{ post.location || 'غير محدد' }}
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- Additional Meta for Desktop -->
+                            <div class="hidden sm:block mt-4 w-full space-y-3 pt-4 border-t border-gray-100">
+                                <div class="flex items-center justify-between text-xs">
+                                    <span class="text-gray-500">تاريخ النشر</span>
+                                    <span class="font-medium text-gray-900">{{ post.createdDate | date:'short'
+                                        }}</span>
+                                </div>
+                                <div class="flex items-center justify-between text-xs">
+                                    <span class="text-gray-500">الحالة</span>
+                                    <span class="font-bold text-blue-600 bg-blue-50 px-2 py-0.5 rounded-md">{{
+                                        post.postStatus }}</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Left Side / Bottom: Content -->
+                        <div class="p-6 sm:w-3/4 flex flex-col justify-between">
+                            <div>
+                                <div class="flex justify-between items-start mb-2">
+                                    <div class="flex flex-wrap gap-2 mb-2">
+                                        <span
+                                            class="px-2.5 py-0.5 rounded-lg text-xs font-bold bg-gray-100 text-gray-600">
+                                            {{ post.categoryName }}
+                                        </span>
+                                        <span [class]="getUrgencyColor(post.urgencyLevel)"
+                                            class="px-2.5 py-0.5 rounded-lg text-xs font-bold">
+                                            {{ post.urgencyLevel }}
+                                        </span>
+                                    </div>
+                                    <!-- Mobile date show -->
+                                    <!-- <span dir="ltr" class="font-medium text-gray-900">{{ post.createdDate |
+                                        date:'dd/MM/yyyy'
+                                        }}</span>
+                                    <span dir="ltr" class="font-medium text-gray-900">{{ post.createdDate |
+                                        date:'hh:mm a'
+                                        }}</span> -->
+                                </div>
+
+                                <h3 [routerLink]="['/ads', post.id]"
+                                    class="text-xl font-bold text-gray-900 mb-2 group-hover:text-blue-600 transition-colors cursor-pointer hover:underline">
+                                    {{ post.title }}
+                                </h3>
+                                <p class="text-gray-600 text-sm leading-relaxed mb-4 line-clamp-2 sm:line-clamp-3">
+                                    {{ post.description }}
+                                </p>
+                            </div>
+
+                            <div class="flex items-center justify-between pt-4 border-t border-gray-50 mt-2">
+                                <div
+                                    class="flex items-center text-gray-800 font-bold bg-green-50 px-3 py-1.5 rounded-lg border border-green-100 shadow-sm">
+                                    <span class="text-xs text-green-600 ml-1">الميزانية:</span>
+                                    {{ post.budgetFrom }} - {{ post.budgetTo }} <span
+                                        class="text-xs font-normal mr-1">ج.م</span>
+                                </div>
+                                <a [routerLink]="['/ads', post.id]"
+                                    class="bg-gray-900 hover:bg-blue-600 text-white px-6 py-2 rounded-xl text-sm font-bold transition-all shadow-md hover:shadow-lg flex items-center gap-2 cursor-pointer">
+                                    <span>تقديم عرض</span>
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 transform rotate-180"
+                                        viewBox="0 0 20 20" fill="currentColor">
+                                        <path fill-rule="evenodd"
+                                            d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z"
+                                            clip-rule="evenodd" />
+                                    </svg>
+                                </a>
+                            </div>
+                        </div>
+
+                    </div>
+                    }
+                </div>
+                }
+            </div>
+
+        </div>
+    </div>
+</div>

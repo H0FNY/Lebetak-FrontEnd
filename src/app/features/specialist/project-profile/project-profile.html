@@ -1,0 +1,100 @@
+@if (loading()) {
+<div class="flex justify-center items-center h-screen bg-gray-50">
+    <div class="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-blue-600"></div>
+</div>
+} @else if (error()) {
+<div class="flex flex-col justify-center items-center h-screen bg-gray-50 text-center px-4">
+    <svg xmlns="http://www.w3.org/2000/svg" class="h-16 w-16 text-red-500 mb-4" fill="none" viewBox="0 0 24 24"
+        stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+            d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+    </svg>
+    <h2 class="text-2xl font-bold text-gray-800 mb-2">عذراً، حدث خطأ</h2>
+    <p class="text-gray-600 mb-6">{{ error() }}</p>
+    <button (click)="loading.set(false)"
+        class="bg-blue-600 hover:bg-blue-700 text-white font-medium py-2 px-6 rounded-lg transition-colors">
+        العودة
+    </button>
+</div>
+} @else if (project()) {
+<div class="bg-gray-50 min-h-screen py-8" dir="rtl">
+    <div class="container mx-auto px-4 max-w-5xl">
+        <!-- Breadcrumb / Back Button -->
+        <div class="mb-6 flex items-center justify-between">
+            <h1 class="text-2xl font-bold text-gray-900">{{ project()!.title }}</h1>
+            <a href="javascript:history.back()" class="flex items-center text-gray-600 hover:text-blue-600 transition">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 ml-1" fill="none" viewBox="0 0 24 24"
+                    stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                </svg>
+                عودة
+            </a>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            <!-- Main Content -->
+            <div class="lg:col-span-2 space-y-8">
+                <!-- Main Image -->
+                <div class="bg-white rounded-2xl shadow-sm overflow-hidden p-2">
+                    <div class="aspect-video relative rounded-xl overflow-hidden bg-gray-100">
+                        <img [src]="project()!.images && project()!.images.length > 0 ? project()!.images[0] : 'assets/images/placeholder.jpg'"
+                            [alt]="project()!.title" class="w-full h-full object-cover">
+                    </div>
+                </div>
+
+                <!-- Description -->
+                <div class="bg-white rounded-2xl shadow-sm p-8">
+                    <h2 class="text-xl font-bold text-gray-900 mb-4 pb-2 border-b border-gray-100">تفاصيل المشروع</h2>
+                    <p class="text-gray-700 leading-loose">
+                        {{ project()!.description }}
+                    </p>
+                </div>
+
+                <!-- Gallery (All images) -->
+                @if (project()!.images && project()!.images.length > 0) {
+                <div class="bg-white rounded-2xl shadow-sm p-8">
+                    <h2 class="text-xl font-bold text-gray-900 mb-4 pb-2 border-b border-gray-100">معرض الصور</h2>
+                    <div class="grid grid-cols-2 gap-4">
+                        @for (img of project()!.images; track $index) {
+                        <div
+                            class="aspect-video rounded-lg overflow-hidden bg-gray-100 cursor-pointer hover:opacity-90 transition">
+                            <img [src]="img" class="w-full h-full object-cover" alt="Project image">
+                        </div>
+                        }
+                    </div>
+                </div>
+                }
+            </div>
+
+            <!-- Sidebar Info -->
+            <div class="lg:col-span-1 space-y-6">
+                <div class="bg-white rounded-2xl shadow-sm p-6 sticky top-8">
+                    <h3 class="text-lg font-bold text-gray-900 mb-4">معلومات المشروع</h3>
+                    <div class="space-y-4">
+                        <div class="flex flex-col">
+                            <span class="text-sm text-gray-500 mb-1">التفاعلات</span>
+                            <div class="flex items-center text-red-500 font-medium">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 ml-1 fill-current"
+                                    viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd"
+                                        d="M3.172 5.172a4 4 0 015.656 0L10 6.343l1.172-1.171a4 4 0 115.656 5.656L10 17.657l-6.828-6.829a4 4 0 010-5.656z"
+                                        clip-rule="evenodd" />
+                                </svg>
+                                {{ project()!.totalReacts }} إعجاب
+                            </div>
+                        </div>
+
+                        <div class="pt-4 border-t border-gray-100 mt-4">
+                            <button
+                                class="w-full bg-blue-600 hover:bg-blue-700 text-white font-medium py-3 rounded-xl transition shadow-sm">
+                                طلب مشروع مماثل
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+}

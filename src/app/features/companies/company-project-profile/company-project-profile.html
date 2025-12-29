@@ -1,0 +1,111 @@
+@if (loading()) {
+<div class="flex justify-center items-center h-screen bg-gray-50">
+    <div class="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-blue-600"></div>
+</div>
+} @else if (error()) {
+<div class="flex flex-col justify-center items-center h-screen bg-gray-50 text-center px-4">
+    <div class="bg-red-50 p-4 rounded-full mb-4">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-10 w-10 text-red-500" fill="none" viewBox="0 0 24 24"
+            stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+        </svg>
+    </div>
+    <h2 class="text-2xl font-bold text-gray-800 mb-2">عذراً، حدث خطأ</h2>
+    <p class="text-gray-600 mb-6">{{ error() }}</p>
+    <button (click)="goBack()"
+        class="bg-blue-600 hover:bg-blue-700 text-white font-medium py-2.5 px-8 rounded-xl transition-all shadow-md hover:shadow-lg">
+        العودة
+    </button>
+</div>
+} @else if (project()) {
+<div class="min-h-screen bg-gray-50 pb-12" dir="rtl">
+    <!-- Header/Back Button -->
+    <div class="bg-white shadow-sm sticky top-0 z-10">
+        <div class="container mx-auto px-4 max-w-5xl h-16 flex items-center justify-between">
+            <h1 class="text-lg font-bold text-gray-900 truncate max-w-xs">{{ project()!.title }}</h1>
+            <button (click)="goBack()"
+                class="flex items-center gap-2 text-gray-600 hover:text-blue-600 transition-colors font-medium">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 rotate-180" fill="none" viewBox="0 0 24 24"
+                    stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+                </svg>
+                العودة
+            </button>
+
+        </div>
+    </div>
+
+    <div class="container mx-auto px-4 max-w-5xl mt-8">
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            <!-- Main Content (Images) -->
+            <div class="lg:col-span-2 space-y-8">
+                <!-- Main Image -->
+                @if (project()!.images && project()!.images.length > 0) {
+                <div class="bg-white rounded-2xl shadow-sm overflow-hidden group">
+                    <div class="relative aspect-video">
+                        <img [src]="project()!.images[0]" [alt]="project()!.title" class="w-full h-full object-cover">
+                    </div>
+                </div>
+                }
+
+                <!-- Description -->
+                <div class="bg-white rounded-2xl shadow-sm p-8">
+                    <h2 class="text-xl font-bold text-gray-900 mb-4 pb-2 border-b border-gray-100">تفاصيل المشروع</h2>
+                    <p class="text-gray-700 leading-loose">
+                        {{ project()!.description }}
+                    </p>
+                </div>
+
+                <!-- Gallery (All images) -->
+                @if (project()!.images && project()!.images.length > 0) {
+                <div class="bg-white rounded-2xl shadow-sm p-8">
+                    <h2 class="text-xl font-bold text-gray-900 mb-4 pb-2 border-b border-gray-100">معرض صور المشروع</h2>
+                    <div class="grid grid-cols-2 gap-4">
+                        @for (img of project()!.images; track $index) {
+                        <div
+                            class="aspect-video rounded-lg overflow-hidden bg-gray-100 cursor-pointer hover:opacity-90 transition shadow-sm border border-gray-100">
+                            <img [src]="img" class="w-full h-full object-cover" alt="Project image">
+                        </div>
+                        }
+                    </div>
+                </div>
+                }
+            </div>
+
+            <!-- Sidebar (Details) -->
+            <div class="lg:col-span-1 space-y-6">
+                <!-- Project Info -->
+                <div class="bg-white rounded-2xl shadow-sm p-6 border border-gray-100 sticky top-24">
+                    <h2 class="text-2xl font-bold text-gray-900 mb-4 leading-tight">{{ project()!.title }}</h2>
+
+                    <!-- Likes/Reacts -->
+                    <div class="flex items-center gap-2 mb-6 bg-red-50 p-3 rounded-xl border border-red-100">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-red-500 fill-red-500"
+                            viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+                        </svg>
+                        <span class="font-bold text-gray-900">{{ project()!.totalReacts }}</span>
+                        <span class="text-gray-600 text-sm">إعجاب</span>
+                    </div>
+
+
+                    <div class="mt-8 pt-4 border-t border-gray-100">
+                        <button
+                            class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-4 rounded-xl transition-colors shadow-md flex items-center justify-center gap-2">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24"
+                                stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
+                            </svg>
+                            استفسار عن المشروع
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+}

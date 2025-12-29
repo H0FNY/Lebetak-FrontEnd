@@ -2,62 +2,113 @@
 <nav class="bg-[#166aab] sticky top-0 z-50 shadow-lg hidden md:block">
   <div class="container mx-auto px-4">
     <div class="flex items-center justify-between h-16 relative">
-      
-      <!-- Left: Auth Buttons -->
-       <ul class="flex items-center space-x-4">
-  <li>
-    <a
-      routerLink="/login"
-      routerLinkActive="font-semibold"
-      class="text-white hover:text-blue-200 px-4 py-2 text-[18px]"
-    >
-      تسجيل الدخول
-    </a>
-  </li>
 
-  <li>
-    <a
-      routerLink="/register-landing"
-      routerLinkActive="font-semibold"
-      class="bg-white text-[#166aab] hover:bg-blue-50 px-4 py-2 rounded-lg text-[18px]"
-    >
-      إنشاء حساب
-    </a>
-  </li>
-</ul>
+      <!-- Left: Auth Buttons -->
+      <!-- Left: Auth Buttons -->
+      @if (currentUser | async; as user) {
+      <script>
+        console.log(user);
+      </script>
+      <div class="flex items-center gap-4">
+        <button (click)="logout()"
+          class="text-red-100 hover:text-white hover:bg-red-500/20 px-4 py-2 rounded-lg text-base transition-all duration-200"
+          title="تسجيل الخروج">
+          تسجيل الخروج
+        </button>
+        <div class="flex items-center gap-2">
+          <img [src]="user.image" alt="User Profile"
+            class="w-10 h-10 rounded-full border-2 border-white/30 object-cover shadow-sm">
+          <span class="text-white text-base font-medium">{{ user.email }}</span>
+        </div>
+
+      </div>
+      } @else {
+      <ul class="flex items-center space-x-4">
+        <li>
+          <a routerLink="/login" routerLinkActive="font-semibold"
+            class="text-white hover:text-blue-200 px-4 py-2 text-[18px]">
+            تسجيل الدخول
+          </a>
+        </li>
+
+        <li>
+          <a routerLink="/register-landing" routerLinkActive="font-semibold"
+            class="bg-white text-[#166aab] hover:bg-blue-50 px-4 py-2 rounded-lg text-[18px]">
+            إنشاء حساب
+          </a>
+        </li>
+      </ul>
+      }
 
       <ul class="absolute left-1/2 transform -translate-x-1/2 flex gap-8">
-  <li>
-    <a
-      routerLink="home"
-      routerLinkActive="active"
-      [routerLinkActiveOptions]="{ exact: true }"
-      class="text-white hover:text-blue-100 text-[20px]"
-    >
-      الرئيسية
-    </a>
-  </li>
 
-  <li>
-    <a
-      routerLink="/specialist"
-      routerLinkActive="font-semibold"
-      class="text-white hover:text-blue-200 text-[20px]"
-    >
-      المختصين
-    </a>
-  </li>
+        <!-- Client/Guest Links -->
+        @if (!(currentUser | async) || (currentUser | async)?.role === 'Client') {
+        @if((currentUser | async)?.role === 'Client') {
+        <li>
+          <a routerLink="/my-posts" routerLinkActive="font-semibold" class="text-white hover:text-blue-200 text-[20px]">
+            اعلاناتي
+          </a>
+        </li>
+        }
+        <li>
+          <a routerLink="/companies" routerLinkActive="font-semibold"
+            class="text-white hover:text-blue-200 text-[20px]">
+            الشركات
+          </a>
+        </li>
+        <li>
+          <a routerLink="/specialist" routerLinkActive="font-semibold"
+            class="text-white hover:text-blue-200 text-[20px]">
+            المختصين
+          </a>
+        </li>
+        <li>
+          <a routerLink="/home" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }"
+            class="text-white hover:text-blue-100 text-[20px]">
+            الرئيسية
+          </a>
+        </li>
+        }
 
-  <li>
-    <a
-      routerLink="/companies"
-      routerLinkActive="font-semibold"
-      class="text-white hover:text-blue-200 text-[20px]"
-    >
-      الشركات
-    </a>
-  </li>
-</ul>
+        <!-- Worker Links -->
+        @if ((currentUser | async)?.role === 'Worker') {
+        <li>
+          <a routerLink="/my-proposals" routerLinkActive="font-semibold"
+            class="text-white hover:text-blue-200 text-[20px]">
+            عروضي
+          </a>
+        </li>
+
+        <li>
+          <a routerLink="/ads" routerLinkActive="font-semibold" class="text-white hover:text-blue-200 text-[20px]">
+            الاعلانات
+          </a>
+        </li>
+        <li>
+          <a routerLink="/home" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }"
+            class="text-white hover:text-blue-100 text-[20px]">
+            الرئيسية
+          </a>
+        </li>
+        }
+
+        <!-- Owner Links -->
+        @if ((currentUser | async)?.role === 'Owner') {
+        <li>
+          <a routerLink="/services" routerLinkActive="font-semibold" class="text-white hover:text-blue-200 text-[20px]">
+            الخدمات
+          </a>
+        </li>
+        <li>
+          <a routerLink="/home" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }"
+            class="text-white hover:text-blue-100 text-[20px]">
+            الرئيسية
+          </a>
+        </li>
+        }
+
+      </ul>
 
 
       <!-- Right: Logo -->

@@ -5,55 +5,22 @@
     </h1>
 
     <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
-       <!-- for loop to display the companies -->
-      @for (company of companies; track company.id) {
-        <div class="bg-white rounded-3xl shadow-lg overflow-hidden flex flex-col hover:shadow-xl transition-shadow duration-300">
-          <div class="p-4 text-center flex-1">
-            
-            <img
-              [src]="company.logo"
-              [alt]="company.name"
-              class="w-32 h-32 rounded-full mx-auto mb-3 object-contain bg-white border-6 border-blue-50 shadow-md"
-            />
-
-<!-- name of the company -->
-            <h3 class="text-lg font-bold text-gray-900">{{ company.name }}</h3>
-            <p class="text-sm text-gray-600 mt-1">{{ company.specialty }}</p>
-
-<!-- rating -->
-            <div class="flex items-center justify-center mt-2">
-              <div class="flex text-yellow-400 text-base">★★★★☆</div>
-              <span class="text-gray-800 font-medium mx-1 text-sm">{{ company.rating }}</span>
-              <span class="text-gray-500 text-xs">({{ company.reviews }} مراجعة)</span>
-            </div>
-
-            <p class="text-gray-700 mt-3 flex items-center justify-center text-xs">
-              <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 ml-1 text-blue-600" fill="currentColor" viewBox="0 0 20 20">
-                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
-              </svg>
-              مميز - {{ company.location }}
-            </p>
-
-            <div class="flex justify-center gap-2 mt-4 flex-wrap">
-              @for (tag of company.tags; track tag) {
-                <span class="bg-blue-50 text-blue-700 px-4 py-1.5 rounded-full text-xs font-medium">{{ tag }}</span>
-              }
-            </div>
-          </div>
-
-          <!-- the button -->
-          <div class="px-4 pb-4">
-            <button class="w-full bg-blue-700 hover:bg-blue-800 text-white font-medium py-2.5 rounded-2xl transition duration-200 text-base">
-              عرض ملف الشركة
-            </button>
-          </div>
-        </div>
+      <!-- for loop to display the companies -->
+      @for (company of companies(); track company.id) {
+      <app-company-card [company]="company"></app-company-card>
       } @empty {
-        <div class="col-span-full text-center py-12">
-          <p class="text-lg text-gray-600">لا توجد شركات حالياً</p>
+      <div class="col-span-full text-center py-12">
+        <!-- <p class="text-lg text-gray-600">لا توجد شركات حالياً</p> -->
+        <!-- Loader -->
+        <div
+          style="position: fixed;inset: 0;background: rgba(255,255,255,0.8);display: flex;align-items: center;justify-content: center;z-index: 9999;">
+          <div
+            style="width: 60px;height: 60px;border: 6px solid #ddd;border-top: 6px solid #3f51b5;border-radius: 50%;animation: spin 1s linear infinite;">
+          </div>
         </div>
+      </div>
       }
-      
+
     </div>
   </div>
 </div>
