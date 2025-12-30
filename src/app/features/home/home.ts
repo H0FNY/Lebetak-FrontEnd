@@ -11,9 +11,10 @@ import { RouterLink } from '@angular/router';
 import { CreatePostComponent } from '../client/create-post/create-post.component';
 import { AuthService } from '../../core/services/auth.service';
 import { WorkerDashboardComponent } from '../worker/dashboard/worker-dashboard.component';
+import { FaqComponent } from '../../shared/components/faq/faq';
 
 @Component({
-  imports: [SpecialistCard, CompanyCard, RouterLink, CreatePostComponent, CommonModule, WorkerDashboardComponent],
+  imports: [SpecialistCard, CompanyCard, RouterLink, CreatePostComponent, CommonModule, WorkerDashboardComponent, FaqComponent],
   selector: 'app-home',
   templateUrl: './home.html',
   standalone: true

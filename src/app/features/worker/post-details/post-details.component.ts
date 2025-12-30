@@ -1,6 +1,7 @@
-import { Component, OnInit, inject, signal, OnDestroy } from '@angular/core';
+import { Component, OnInit, inject, signal, OnDestroy, computed } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { ActivatedRoute, RouterLink } from '@angular/router';
+import { ActivatedRoute, RouterLink, Router } from '@angular/router';
+import { ChatService } from '../../../core/services/chat.service';
 import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
 import { ClientService } from '../../../core/services/client.service';
 import { AuthService } from '../../../core/services/auth.service';
@@ -24,6 +25,8 @@ export class PostDetailsComponent implements OnInit {
     private sanitizer = inject(DomSanitizer);
     private authService = inject(AuthService);
     private specialistService = inject(SpecialistService);
+    private chatService = inject(ChatService);
+    private router = inject(Router);
 
     post = signal<PostView | null>(null);
     isLoading = signal<boolean>(true);
@@ -39,6 +42,8 @@ export class PostDetailsComponent implements OnInit {
     alertMessage = signal<string | null>(null);
     alertType = signal<'success' | 'error'>('success');
     showCustomAlert = signal<boolean>(false);
+    safeMapUrl = signal<SafeResourceUrl | null>(null);
+    backLink = computed(() => this.isClient() ? '/my-posts' : '/ads');
 
     private alertTimeout: any;
 
@@ -89,6 +94,9 @@ export class PostDetailsComponent implements OnInit {
         this.clientService.getPostById(id).subscribe({
             next: (data) => {
                 this.post.set(data);
+                if (data.latitude && data.longitude) {
+                    this.safeMapUrl.set(this.getMapUrl(data.latitude, data.longitude));
+                }
                 this.isLoading.set(false);
                 this.fetchProposals(id);
             },
@@ -126,7 +134,7 @@ export class PostDetailsComponent implements OnInit {
         this.specialistService.getProposalsForPost(postId).subscribe({
             next: (data) => {
                 this.proposals.set(data);
-                this.hasAcceptedProposal.set(data.some(p => p.is_Accepted));
+                this.hasAcceptedProposal.set(data.some(p => p.statusName === 'Choosed'));
             },
             error: (err) => {
                 console.error('Error fetching proposals:', err);
@@ -166,27 +174,13 @@ export class PostDetailsComponent implements OnInit {
             const proposalData: ProposalAddDTO = {
                 Description: this.proposalForm.get('description')?.value || '',
                 Price: this.proposalForm.get('price')?.value || 0,
-                WorkerId: user.id,
                 PostId: this.post()!.id,
                 Files: this.proposalFiles
             };
 
-            const formData = new FormData();
-            formData.append('Description', proposalData.Description);
-            formData.append('Price', proposalData.Price.toString());
-            formData.append('WorkerId', proposalData.WorkerId);
-            formData.append('PostId', proposalData.PostId.toString());
-
-            if (proposalData.Files) {
-                proposalData.Files.forEach(file => {
-                    formData.append('Files', file);
-                });
-            }
-
-
-            this.specialistService.addProposal(formData).subscribe({
+            this.specialistService.addProposal(proposalData).subscribe({
                 next: (response) => {
-                    this.showAlert(response.toString() || 'تم إرسال العرض بنجاح', 'success');
+                    this.showAlert(response?.toString() || 'تم إرسال العرض بنجاح', 'success');
                     this.showProposalForm.set(false);
                     this.proposalForm.reset();
                     this.proposalFiles = [];
@@ -194,15 +188,25 @@ export class PostDetailsComponent implements OnInit {
                         this.fetchProposals(this.post()!.id);
                     }
                 },
-
                 error: (err) => {
                     console.error(err);
                     const errorMessage = err.error || 'حدث خطأ أثناء إرسال العرض';
                     this.showAlert(errorMessage, 'error');
                 }
-
             });
 
         }
+    }
+
+    openChat(workerId: string) {
+        this.chatService.getOrCreateChat(workerId).subscribe({
+            next: (chatId) => {
+                this.router.navigate(['/chats', chatId]);
+            },
+            error: (err) => {
+                console.error('Error opening chat:', err);
+                this.showAlert('فشل في بدء المحادثة', 'error');
+            }
+        });
     }
 }

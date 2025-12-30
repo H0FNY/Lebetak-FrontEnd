@@ -37,11 +37,11 @@ export class MyProposalsComponent implements OnInit {
         });
     }
 
-    getStatusText(isAccepted: boolean): string {
-        return isAccepted ? 'مقبول' : 'قيد الانتظار';
+    getStatusText(statusName: string): string {
+        return statusName === 'Choosed' ? 'مقبول / تم الاختيار' : 'قيد الانتظار';
     }
 
-    getStatusClass(isAccepted: boolean): string {
-        return isAccepted ? 'bg-green-100 text-green-700' : 'bg-yellow-100 text-yellow-700';
+    getStatusClass(statusName: string): string {
+        return statusName === 'Choosed' ? 'bg-green-100 text-green-700' : 'bg-yellow-100 text-yellow-700';
     }
 }

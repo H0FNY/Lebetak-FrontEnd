@@ -47,19 +47,30 @@
                         <div class="flex-1 space-y-4">
                             <div class="flex justify-between items-start">
                                 <div class="space-y-1">
-                                    <span [class]="getStatusClass(proposal.is_Accepted)"
+                                    <span [class]="getStatusClass(proposal.statusName)"
                                         class="px-3 py-1 rounded-full text-xs font-bold inline-block mb-3">
-                                        {{ getStatusText(proposal.is_Accepted) }}
+                                        {{ getStatusText(proposal.statusName) }}
                                     </span>
                                     <p class="text-gray-400 text-xs font-medium uppercase tracking-wider">تاريخ التقديم:
                                         {{ proposal.created_At | date:'dd/MM/yyyy HH:mm' }}</p>
                                 </div>
-                                <div class="text-left">
-                                    <p class="text-xs text-gray-400 uppercase font-bold mb-1">السعر المقترح</p>
-                                    <p class="text-2xl font-black text-blue-600 dir-ltr">
-                                        {{ proposal.price }}
-                                        <span class="text-sm font-medium">EGP</span>
-                                    </p>
+                                <div class="text-left flex flex-col items-end gap-3">
+                                    <div class="text-right">
+                                        <p class="text-xs text-gray-400 uppercase font-bold mb-1">السعر المقترح</p>
+                                        <p class="text-2xl font-black text-blue-600 dir-ltr">
+                                            {{ proposal.price }}
+                                            <span class="text-sm font-medium">EGP</span>
+                                        </p>
+                                    </div>
+                                    <a [routerLink]="['/ads', proposal.postId]"
+                                        class="inline-flex items-center gap-2 px-5 py-2 bg-blue-50 text-blue-600 hover:bg-blue-100 font-bold rounded-xl transition-all text-xs border border-blue-100">
+                                        <span>تفاصيل الإعلان</span>
+                                        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none"
+                                            viewBox="0 0 24 24" stroke="currentColor">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                                        </svg>
+                                    </a>
                                 </div>
                             </div>
 

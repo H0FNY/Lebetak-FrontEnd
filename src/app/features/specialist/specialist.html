@@ -1,23 +1,94 @@
 <div class="bg-gray-50 min-h-screen py-10" dir="rtl">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    <h1 class="text-3xl font-bold text-gray-900 mb-10 text-right">
-      أفضل المختصين
-    </h1>
 
-    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+    <!-- Hero Header -->
+    <div class="mb-12 text-center md:text-right">
+      <h1 class="text-4xl font-black text-gray-900 mb-4 tracking-tight">
+        أفضل المختصين
+      </h1>
+      <p class="text-gray-500 font-medium text-lg">اكتشف أمهر الفنيين والمختصين في منطقتك والجاهزين لخدمتك</p>
+    </div>
 
-      @for (specialist of specialists(); track specialist.userId) {
-      <app-specialist-card [specialist]="specialist"></app-specialist-card>
-      }
-      @empty {
-      <div class="col-span-full text-center py-12">
-        <!-- <p class="text-lg text-gray-600">لا يوجد مختصين حالياً</p> -->
-        <div
-          style="position: fixed;inset: 0;background: rgba(255,255,255,0.8);display: flex;align-items: center;justify-content: center;z-index: 9999;">
-          <div
-            style="width: 60px;height: 60px;border: 6px solid #ddd;border-top: 6px solid #3f51b5;border-radius: 50%;animation: spin 1s linear infinite;">
+    <!-- Filtration Section -->
+    <div class="bg-white rounded-[2.5rem] shadow-xl shadow-gray-200/50 p-6 mb-12 border border-gray-100">
+      <div class="flex flex-col lg:flex-row gap-6 items-end">
+
+        <!-- Search -->
+        <div class="flex-1 w-full">
+          <label class="block text-sm font-bold text-gray-700 mb-2 mr-2">بحث عن مختص</label>
+          <div class="relative group">
+            <input type="text" [ngModel]="searchQuery()" (ngModelChange)="searchQuery.set($event)"
+              placeholder="ابحث بالاسم أو الخبرة..."
+              class="w-full bg-gray-50 border-none rounded-2xl py-4 pr-12 pl-4 text-gray-900 font-medium focus:ring-2 focus:ring-blue-500 transition-all">
+            <svg xmlns="http://www.w3.org/2000/svg"
+              class="h-6 w-6 absolute top-1/2 right-4 -translate-y-1/2 text-gray-400 group-focus-within:text-blue-500 transition-colors"
+              fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+            </svg>
           </div>
         </div>
+
+        <!-- Category -->
+        <div class="w-full lg:w-64">
+          <label class="block text-sm font-bold text-gray-700 mb-2 mr-2">التخصص</label>
+          <select [ngModel]="selectedCategory()" (ngModelChange)="selectedCategory.set($event)"
+            class="w-full bg-gray-50 border-none rounded-2xl py-4 px-4 text-gray-900 font-medium focus:ring-2 focus:ring-blue-500 transition-all appearance-none cursor-pointer">
+            <option value="الكل">جميع التخصصات</option>
+            @for (cat of categories(); track cat.id) {
+            <option [value]="cat.name">{{ cat.name }}</option>
+            }
+          </select>
+        </div>
+
+        <!-- Sort By -->
+        <div class="w-full lg:w-64">
+          <label class="block text-sm font-bold text-gray-700 mb-2 mr-2">ترتيب حسب</label>
+          <select [ngModel]="sortBy()" (ngModelChange)="sortBy.set($event)"
+            class="w-full bg-gray-50 border-none rounded-2xl py-4 px-4 text-gray-900 font-medium focus:ring-2 focus:ring-blue-500 transition-all appearance-none cursor-pointer">
+            <option value="experience">الأكثر خبرة</option>
+            <option value="price-low">السعر: من الأقل</option>
+            <option value="price-high">السعر: من الأعلى</option>
+          </select>
+        </div>
+
+        <!-- Reset -->
+        <button (click)="resetFilters()"
+          class="bg-gray-100 hover:bg-gray-200 text-gray-600 px-6 py-4 rounded-2xl font-bold transition-all flex items-center gap-2">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+          </svg>
+          إعادة تعيين
+        </button>
+      </div>
+    </div>
+
+    <!-- Results Count -->
+    <div class="mb-8 flex items-center justify-between px-4">
+      <span class="text-gray-500 font-bold">
+        تم العثور على <span class="text-blue-600">{{ filteredSpecialists().length }}</span> مختص
+      </span>
+    </div>
+
+    <!-- Grid -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8">
+      @for (specialist of filteredSpecialists(); track specialist.userId) {
+      <app-specialist-card [specialist]="specialist"
+        class="hover:-translate-y-1 transition-transform"></app-specialist-card>
+      }
+      @empty {
+      <div class="col-span-full text-center py-20 bg-white rounded-[2.5rem] border-2 border-dashed border-gray-100">
+        <div class="w-20 h-20 bg-gray-50 rounded-full flex items-center justify-center mx-auto mb-6">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-10 w-10 text-gray-300" fill="none" viewBox="0 0 24 24"
+            stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+          </svg>
+        </div>
+        <h3 class="text-xl font-bold text-gray-900 mb-2">لا يوجد نتائج</h3>
+        <p class="text-gray-500 font-medium">جرّب استخدام كلمات بحث مختلفة أو تغيير الفلاتر</p>
+        <button (click)="resetFilters()" class="mt-6 text-blue-600 font-bold hover:underline">عرض جميع المختصين</button>
       </div>
       }
     </div>

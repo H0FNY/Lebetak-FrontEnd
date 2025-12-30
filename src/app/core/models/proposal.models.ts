@@ -1,6 +1,5 @@
 export interface ProposalAddDTO {
     Description: string;
-    WorkerId: string;
     Price: number;
     PostId: number;
     Files?: File[];
@@ -14,7 +13,7 @@ export interface ProposalViewDTO {
     description: string;
     created_At: string;
     price: number;
-
-    is_Accepted: boolean;
+    statusName: string;
+    postId: number;
     images: string[];
 }

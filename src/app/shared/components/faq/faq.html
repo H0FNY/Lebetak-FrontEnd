@@ -1,0 +1,49 @@
+<section class="py-24 bg-gray-50/50" dir="rtl">
+    <div class="container mx-auto px-6 lg:px-20 max-w-4xl">
+        <!-- Section Header -->
+        <div class="text-center mb-16">
+            <h2 class="text-4xl font-black text-gray-900 mb-4">الأسئلة الشائعة</h2>
+            <div class="w-24 h-1.5 bg-blue-600 rounded-full mx-auto mb-6 shadow-lg shadow-blue-500/20"></div>
+            <p class="text-gray-600 text-lg font-medium">كل ما تحتاج لمعرفته حول كيفية استخدام منصة صنايعي مصر</p>
+        </div>
+
+        <!-- FAQ List -->
+        <div class="space-y-4">
+            @for (faq of faqs(); track $index) {
+            <div class="bg-white rounded-3xl border border-gray-100 overflow-hidden transition-all duration-300 shadow-sm"
+                [class.shadow-xl]="faq.isOpen" [class.border-blue-100]="faq.isOpen">
+                <!-- Question -->
+                <button (click)="toggleFaq($index)"
+                    class="w-full flex items-center justify-between p-7 text-right hover:bg-gray-50/50 transition-colors">
+                    <span class="text-xl font-bold text-gray-900" [class.text-blue-600]="faq.isOpen">{{ faq.question
+                        }}</span>
+                    <div class="w-10 h-10 rounded-2xl flex items-center justify-center transition-all duration-300"
+                        [class.bg-blue-600]="faq.isOpen" [class.bg-gray-100]="!faq.isOpen"
+                        [class.rotate-180]="faq.isOpen">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24"
+                            stroke="currentColor" [class.text-white]="faq.isOpen" [class.text-gray-500]="!faq.isOpen">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                        </svg>
+                    </div>
+                </button>
+
+                <!-- Answer -->
+                <div class="transition-all duration-500 ease-in-out" [style.max-height]="faq.isOpen ? '500px' : '0'"
+                    [class.opacity-0]="!faq.isOpen" [class.opacity-100]="faq.isOpen" class="overflow-hidden">
+                    <div class="px-7 pb-7 pt-2 text-gray-600 leading-loose text-lg font-medium">
+                        {{ faq.answer }}
+                    </div>
+                </div>
+            </div>
+            }
+        </div>
+
+        <!-- Help CTA -->
+        <div class="mt-16 text-center">
+            <div class="inline-flex items-center gap-3 px-8 py-4 bg-white rounded-2xl border border-gray-100 shadow-sm">
+                <span class="text-gray-500 font-bold">هل لديك سؤال آخر؟</span>
+                <a href="#" class="text-blue-600 font-black hover:underline transition-all">تواصل مع الدعم الفني</a>
+            </div>
+        </div>
+    </div>
+</section>

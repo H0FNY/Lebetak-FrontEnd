@@ -52,7 +52,15 @@ export const routes: Routes = [
   },
 
   {
+    path: 'worker/profile',
+    title: 'الملف الشخصي',
+    loadComponent: () => import('./features/worker/profile/worker-profile.component').then(m => m.WorkerProfileComponent),
+    canActivate: [authGuard],
+    data: { role: 'Worker' }
+  },
+  {
     path: 'my-proposals',
+
     title: 'عروضي',
     loadComponent: () => import('./features/worker/my-proposals/my-proposals.component').then(m => m.MyProposalsComponent),
     canActivate: [authGuard],
@@ -80,6 +88,18 @@ export const routes: Routes = [
     path: 'companies/project/:id',
     title: 'تفاصيل مشروع الشركة',
     loadComponent: () => import('./features/companies/company-project-profile/company-project-profile.component').then(c => c.CompanyProjectProfileComponent)
+  },
+  {
+    path: 'chats',
+    title: 'المحادثات',
+    loadComponent: () => import('./features/chat/chat').then(m => m.ChatComponent),
+    canActivate: [authGuard]
+  },
+  {
+    path: 'chats/:id',
+    title: 'المحادثة',
+    loadComponent: () => import('./features/chat/chat').then(m => m.ChatComponent),
+    canActivate: [authGuard]
   },
   {
     path: 'home',

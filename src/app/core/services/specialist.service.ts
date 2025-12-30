@@ -3,6 +3,8 @@ import { Injectable, inject } from '@angular/core';
 import { Observable } from 'rxjs';
 import { Specialist } from '../models/specialist.models';
 import { ProposalAddDTO, ProposalViewDTO } from '../models/proposal.models';
+import { MyProfileWorker } from '../models/worker.models';
+
 
 
 @Injectable({
@@ -37,11 +39,26 @@ export class SpecialistService {
         return this.http.get<ProposalViewDTO[]>(`${this.API_URL}/Proposal/getMyProposal`);
     }
 
-    addProposal(proposalData: FormData): Observable<string> {
+    addProposal(proposal: ProposalAddDTO): Observable<any> {
+        const formData = new FormData();
+        formData.append('Description', proposal.Description);
+        formData.append('Price', proposal.Price.toString());
+        formData.append('PostId', proposal.PostId.toString());
 
+        if (proposal.Files && proposal.Files.length > 0) {
+            proposal.Files.forEach(file => {
+                formData.append('Files', file);
+            });
+        }
 
-
-        return this.http.post(`${this.API_URL}/Proposal/sendProposal`, proposalData, { responseType: 'text' });
+        return this.http.post(`${this.API_URL}/Proposal/sendProposal`, formData, {
+            responseType: 'text'
+        });
     }
+
+    getMyProfile(): Observable<MyProfileWorker> {
+        return this.http.get<MyProfileWorker>(`${this.API_URL}/Worker/myProfile`);
+    }
+
 
 }

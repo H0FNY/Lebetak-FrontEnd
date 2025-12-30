@@ -16,10 +16,19 @@
           تسجيل الخروج
         </button>
         <div class="flex items-center gap-2">
-          <img [src]="user.image" alt="User Profile"
+          @if (user.role === 'Worker') {
+          <a routerLink="/worker/profile" class="flex items-center gap-2 hover:opacity-80 transition-opacity">
+            <img [src]="user.image || 'assets/images/user-placeholder.png'" alt="User Profile"
+              class="w-10 h-10 rounded-full border-2 border-white/30 object-cover shadow-sm">
+            <span class="text-white text-base font-medium">{{ user.email }}</span>
+          </a>
+          } @else {
+          <img [src]="user.image || 'assets/images/user-placeholder.png'" alt="User Profile"
             class="w-10 h-10 rounded-full border-2 border-white/30 object-cover shadow-sm">
           <span class="text-white text-base font-medium">{{ user.email }}</span>
+          }
         </div>
+
 
       </div>
       } @else {
@@ -48,6 +57,11 @@
         <li>
           <a routerLink="/my-posts" routerLinkActive="font-semibold" class="text-white hover:text-blue-200 text-[20px]">
             اعلاناتي
+          </a>
+        </li>
+        <li>
+          <a routerLink="/chats" routerLinkActive="font-semibold" class="text-white hover:text-blue-200 text-[20px]">
+            المحادثات
           </a>
         </li>
         }
@@ -80,6 +94,11 @@
           </a>
         </li>
 
+        <li>
+          <a routerLink="/chats" routerLinkActive="font-semibold" class="text-white hover:text-blue-200 text-[20px]">
+            المحادثات
+          </a>
+        </li>
         <li>
           <a routerLink="/ads" routerLinkActive="font-semibold" class="text-white hover:text-blue-200 text-[20px]">
             الاعلانات

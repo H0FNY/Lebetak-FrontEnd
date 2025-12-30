@@ -1,2 +1,24 @@
 <app-navbar></app-navbar>
-  <router-outlet></router-outlet>
+
+<!-- Real-time Chat Notification Toast -->
+@if (chatService.newNotification(); as note) {
+<div class="fixed bottom-10 right-10 z-[10000] animate-bounce" dir="rtl">
+  <div (click)="goToChat(note.chatId)"
+    class="bg-white border-2 border-blue-600 rounded-2xl shadow-2xl p-4 flex items-center gap-4 cursor-pointer hover:bg-blue-50 transition-all min-w-[300px]">
+    <div class="bg-blue-600 p-3 rounded-xl">
+      <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-white" fill="none" viewBox="0 0 24 24"
+        stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+          d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z" />
+      </svg>
+    </div>
+    <div>
+      <h4 class="font-black text-gray-900">{{ note.title }}</h4>
+      <p class="text-sm text-gray-600 font-medium">{{ note.body }}</p>
+    </div>
+  </div>
+</div>
+}
+
+<router-outlet></router-outlet>
+<app-footer></app-footer>
