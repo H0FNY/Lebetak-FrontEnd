@@ -1,0 +1,198 @@
+<div class="min-h-screen bg-gray-50 py-12 px-4 sm:px-6 lg:px-8" dir="rtl">
+    <div class="max-w-6xl mx-auto">
+        <!-- Header -->
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-6 mb-12 animate-fade-in-up">
+            <div>
+                <h1 class="text-4xl font-black text-gray-900 mb-3 tracking-tight">طلبات الخدمات</h1>
+                <p class="text-gray-500 font-medium text-lg">تابع حالة طلباتك وتفاصيل التواصل مع الطرف الآخر بكل سهولة
+                </p>
+            </div>
+
+            @if (userRole() === 'Client') {
+            <a routerLink="/companies"
+                class="group bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white font-bold py-4 px-10 rounded-2xl transition-all shadow-xl shadow-blue-500/30 hover:shadow-blue-500/40 hover:-translate-y-1 flex items-center justify-center gap-3 w-full md:w-auto overflow-hidden relative">
+                <div
+                    class="absolute inset-0 bg-white/10 translate-y-full group-hover:translate-y-0 transition-transform duration-300">
+                </div>
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 relative z-10" fill="none" viewBox="0 0 24 24"
+                    stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
+                </svg>
+                <span class="relative z-10">طلب خدمة جديدة</span>
+            </a>
+            } @else if (userRole() === 'Owner') {
+            <button (click)="openAddProjectModal()"
+                class="group bg-gray-900 hover:bg-black text-white font-bold py-4 px-10 rounded-2xl transition-all shadow-xl shadow-gray-900/20 hover:shadow-gray-900/30 hover:-translate-y-1 flex items-center justify-center gap-3 w-full md:w-auto">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 group-hover:rotate-90 transition-transform"
+                    fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M12 6v6m0 0v6m0-6h6m-6 0H6" />
+                </svg>
+                <span>إضافة مشروع جديد</span>
+            </button>
+            }
+        </div>
+
+        <!-- Content Area -->
+        <div class="relative">
+            @if (isLoading()) {
+            <div class="flex flex-col items-center justify-center py-32 space-y-6">
+                <div class="relative w-20 h-20">
+                    <div class="absolute inset-0 border-4 border-blue-600/20 rounded-full"></div>
+                    <div
+                        class="absolute inset-0 border-4 border-blue-600 border-t-transparent rounded-full animate-spin">
+                    </div>
+                </div>
+                <p class="text-gray-500 font-bold text-xl animate-pulse">جاري تحميل خدماتك المميزة...</p>
+            </div>
+            } @else if (errorMessage()) {
+            <div
+                class="bg-white/80 backdrop-blur-md border border-red-100 rounded-[3rem] p-12 text-center max-w-2xl mx-auto shadow-xl shadow-red-500/5 animate-shake">
+                <div
+                    class="bg-red-50 w-20 h-20 rounded-[2rem] flex items-center justify-center mx-auto mb-6 shadow-inner">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-10 w-10 text-red-500" fill="none"
+                        viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                </div>
+                <h2 class="text-2xl font-black text-gray-900 mb-3">عذراً، حدث خطأ ما</h2>
+                <p class="text-gray-600 mb-8 font-medium leading-relaxed">{{ errorMessage() }}</p>
+                <button (click)="loadServices()"
+                    class="bg-gray-900 hover:bg-black text-white font-bold py-4 px-12 rounded-2xl transition-all shadow-lg hover:-translate-y-1">
+                    إعادة المحاولة الآن
+                </button>
+            </div>
+            } @else if (services().length === 0) {
+            <div
+                class="bg-white/60 backdrop-blur-xl rounded-[4rem] p-20 text-center shadow-2xl shadow-blue-500/5 border border-white/60 max-w-4xl mx-auto relative overflow-hidden group">
+                <!-- Background blobs -->
+                <div
+                    class="absolute -top-10 -right-10 w-40 h-40 bg-blue-50 rounded-full blur-2xl group-hover:bg-blue-100 transition-colors duration-700">
+                </div>
+                <div
+                    class="absolute -bottom-10 -left-10 w-40 h-40 bg-indigo-50 rounded-full blur-2xl group-hover:bg-indigo-100 transition-colors duration-700">
+                </div>
+
+                <div class="relative z-10">
+                    <div
+                        class="bg-gradient-to-br from-blue-500 to-indigo-600 w-28 h-28 rounded-[2.5rem] flex items-center justify-center mx-auto mb-8 shadow-2xl shadow-blue-500/40 rotate-12 group-hover:rotate-0 transition-transform duration-500">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-14 w-14 text-white" fill="none"
+                            viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138z" />
+                        </svg>
+                    </div>
+                    <h2 class="text-4xl font-black text-gray-900 mb-4 tracking-tight">
+                        {{ userRole() === 'Client' ? 'ابدأ رحلتك اليوم!' : 'لا توجد طلبات بعد' }}
+                    </h2>
+                    <p class="text-gray-500 mb-12 max-w-lg mx-auto text-lg font-medium leading-relaxed">
+                        {{ userRole() === 'Client' ? 'لم تقم بطلب أي خدمات حتى الآن. اكتشف مئات الشركات المتخصصة
+                        والمستعدة لخدمتك بأفضل جودة.' : 'لم تتلق أي طلبات خدمة حتى الآن. تأكد من إكمال ملفك الشخصي لجذب
+                        المزيد من العملاء.' }}
+                    </p>
+                    @if (userRole() === 'Client') {
+                    <a routerLink="/companies"
+                        class="inline-flex bg-gray-900 hover:bg-black text-white font-bold py-5 px-16 rounded-[2rem] transition-all shadow-xl hover:shadow-2xl hover:-translate-y-2 active:scale-95">
+                        استعرض الشركات الآن
+                    </a>
+                    }
+                </div>
+            </div>
+            } @else {
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-12 animate-fade-in-up"
+                style="animation-delay: 0.2s;">
+                @for (service of services(); track service.id; let i = $index) {
+                <div class="bg-white rounded-[3rem] overflow-hidden shadow-sm hover:shadow-2xl transition-all duration-700 border border-gray-200 hover:border-blue-500 hover:ring-2 hover:ring-blue-500/20 group animate-fade-in-up"
+                    [style.animation-delay]="(0.1 + (i * 0.05)) + 's'">
+                    <!-- Card Header: Image & Labels -->
+                    <div class="relative h-56 overflow-hidden">
+                        <img [src]="userRole() === 'Client' ? (service.companyPic || 'assets/images/placeholder.jpg') : (service.clientPic || 'assets/images/placeholder.jpg')"
+                            class="w-full h-full object-cover group-hover:scale-110 group-hover:rotate-2 transition-transform duration-1000">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent"></div>
+
+                        <div class="absolute bottom-5 right-5 left-5">
+                            <div class="flex items-center gap-3">
+                                <div class="w-12 h-12 rounded-2xl overflow-hidden border-2 border-white/50 shadow-lg">
+                                    <img [src]="userRole() === 'Client' ? (service.companyPic || 'assets/images/placeholder.jpg') : (service.clientPic || 'assets/images/placeholder.jpg')"
+                                        class="w-full h-full object-cover">
+                                </div>
+                                <div>
+                                    <h3 class="text-white font-black text-lg leading-tight truncate">
+                                        {{ userRole() === 'Client' ? service.companyName : service.clientName }}
+                                    </h3>
+                                    <div class="flex items-center gap-1.5 text-white/70 text-[10px] font-bold">
+                                        <span class="w-1.5 h-1.5 rounded-full bg-green-400"></span>
+                                        {{ userRole() === 'Client' ? 'شركة مقاولات' : 'عميل' }}
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card Body -->
+                    <div class="p-8 space-y-6">
+                        <!-- Status info / Date -->
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center gap-2 text-gray-400 text-xs font-bold">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24"
+                                    stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                                </svg>
+                                {{ formatDate(service.createdDate) }}
+                            </div>
+                        </div>
+
+                        <!-- Description -->
+                        <div class="relative">
+                            <p class="text-gray-600 text-sm leading-relaxed line-clamp-3 font-medium min-h-[4.5rem]">
+                                {{ service.description }}
+                            </p>
+                            <div
+                                class="absolute bottom-0 left-0 right-0 h-6 bg-gradient-to-t from-white/80 to-transparent">
+                            </div>
+                        </div>
+
+                        <!-- Highlight Info (Preferred Time) -->
+                        <div
+                            class="bg-gray-50/80 rounded-[2rem] p-5 border border-gray-100/50 flex items-center gap-4 group-hover:bg-blue-50/50 transition-colors duration-500">
+                            <div
+                                class="bg-gradient-to-br from-blue-500 to-indigo-600 text-white p-3 rounded-2xl shadow-lg shadow-blue-500/20 group-hover:rotate-12 transition-transform">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-4" fill="none" viewBox="0 0 24 24"
+                                    stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                </svg>
+                            </div>
+                            <div>
+                                <p class="text-[10px] font-black text-blue-600/70 mb-1 uppercase tracking-tighter">موعد
+                                    الزيارة المفضل</p>
+                                <p class="text-gray-900 text-sm font-black">{{ formatDate(service.preferredTime) }}</p>
+                            </div>
+                        </div>
+
+                        <!-- Action -->
+                        <button [routerLink]="['/services', service.id]"
+                            class="w-full bg-gray-900 hover:bg-blue-600 text-white font-black py-4 rounded-[1.5rem] transition-all duration-500 flex items-center justify-center gap-2 group/btn shadow-xl shadow-gray-900/10 hover:shadow-blue-600/30 hover:-translate-y-1">
+                            التفاصيل الكاملة
+                            <svg xmlns="http://www.w3.org/2000/svg"
+                                class="h-5 w-5 transform transition-transform group-hover/btn:-translate-x-1"
+                                fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+                }
+            </div>
+            }
+        </div>
+    </div>
+
+    <!-- Add Project Modal -->
+    <app-add-project-modal [isOpen]="showAddProjectModal()" [role]="'Owner'" (close)="closeAddProjectModal()"
+        (projectAdded)="onProjectAdded()">
+    </app-add-project-modal>
+</div>

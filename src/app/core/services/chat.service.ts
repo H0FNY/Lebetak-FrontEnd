@@ -16,7 +16,9 @@ export class ChatService {
     private readonly API_URL = 'https://lebetakv1.runasp.net/api';
     private readonly HUB_URL = 'https://lebetakv1.runasp.net/chatHub';
 
+
     private hubConnection: signalR.HubConnection | null = null;
+
 
     // Real-time message updates
     messages = signal<ChatMessage[]>([]);
@@ -105,10 +107,9 @@ export class ChatService {
     }
 
     getOrCreateChat(workerId: string): Observable<number> {
-        if (this.hubConnection?.state === signalR.HubConnectionState.Connected) {
-            return from(this.hubConnection.invoke<number>('CreateOrGetChat', workerId));
-        }
-        // Fallback to HTTP if hub is not ready, though Hub is preferred now
-        return this.http.post<number>(`${this.API_URL}/Chat/get-or-create-id`, { workerId });
+        return from(
+            this.hubConnection!.invoke<number>('CreateOrGetChat', workerId)
+        );
     }
+
 }

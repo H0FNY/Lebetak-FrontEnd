@@ -3,11 +3,12 @@ import { CommonModule } from '@angular/common';
 import { ActivatedRoute, Router } from '@angular/router';
 import { CompanyService } from '../../../core/services/company.service';
 import { CompanyProfile } from '../../../core/models/company.models';
+import { RequestServiceComponent } from '../request-service/request-service';
 
 @Component({
     selector: 'app-company-profile',
     standalone: true,
-    imports: [CommonModule],
+    imports: [CommonModule, RequestServiceComponent],
     templateUrl: './company-profile.html',
     styleUrls: ['./company-profile.css']
 })
@@ -19,6 +20,7 @@ export class CompanyProfileComponent implements OnInit {
     company = signal<CompanyProfile | null>(null);
     loading = signal<boolean>(true);
     error = signal<string | null>(null);
+    showRequestModal = signal<boolean>(false);
 
     ngOnInit() {
         const id = this.route.snapshot.paramMap.get('id');

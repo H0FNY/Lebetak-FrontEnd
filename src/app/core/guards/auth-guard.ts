@@ -15,8 +15,15 @@ export const authGuard: CanActivateFn = (route, state) => {
   const router = inject(Router);
 
   if (authService.isAuthenticated()) {
+    console.log('AuthGuard: User is authenticated. Allowing access.');
     return true;
   }
+
+  console.warn('AuthGuard: User is NOT authenticated. Redirecting to login.', {
+    url: state.url,
+    token: authService.getToken(),
+    currentUser: authService.currentUserValue
+  });
 
   // Redirect to login page with the return URL
   router.navigate(['/login'], { queryParams: { returnUrl: state.url } });

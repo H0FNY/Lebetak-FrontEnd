@@ -3,13 +3,12 @@ import { CommonModule } from '@angular/common';
 import { SpecialistService } from '../../../core/services/specialist.service';
 import { MyProfileWorker } from '../../../core/models/worker.models';
 import { Router } from '@angular/router';
-
-
+import { AddProjectModalComponent } from '../../../shared/components/add-project-modal/add-project-modal';
 
 @Component({
     selector: 'app-worker-profile',
     standalone: true,
-    imports: [CommonModule],
+    imports: [CommonModule, AddProjectModalComponent],
 
     templateUrl: './worker-profile.component.html',
     styleUrls: ['./worker-profile.component.css']
@@ -22,6 +21,7 @@ export class WorkerProfileComponent implements OnInit {
     profile = signal<MyProfileWorker | null>(null);
     isLoading = signal<boolean>(true);
     error = signal<string | null>(null);
+    showAddProjectModal = signal<boolean>(false);
 
     ngOnInit() {
         this.fetchProfile();
@@ -40,5 +40,18 @@ export class WorkerProfileComponent implements OnInit {
                 this.isLoading.set(false);
             }
         });
+    }
+
+    openAddProjectModal() {
+        this.showAddProjectModal.set(true);
+    }
+
+    closeAddProjectModal() {
+        this.showAddProjectModal.set(false);
+    }
+
+    onProjectAdded() {
+        this.fetchProfile(); // Refresh profile to show new project
+        this.closeAddProjectModal();
     }
 }

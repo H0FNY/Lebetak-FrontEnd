@@ -76,8 +76,12 @@ export class Login implements OnInit {
           console.log('Login successful:', response);
           this.isSubmitting = false;
 
-          // Navigate to home page after successful login
-          this.router.navigate(['/']);
+          // Navigate based on role
+          if (response.role === 'Owner') {
+            this.router.navigate(['/my-services']);
+          } else {
+            this.router.navigate(['/']);
+          }
         },
         error: (error) => {
           console.error('Login failed:', error);

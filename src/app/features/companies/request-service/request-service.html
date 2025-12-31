@@ -1,0 +1,219 @@
+<div class="fixed inset-0 z-50 flex items-center justify-center p-4 min-h-screen" dir="rtl">
+    <!-- Overlay -->
+    <div class="fixed inset-0 bg-gray-900/60 backdrop-blur-sm transition-opacity" (click)="onClose()"></div>
+
+    <!-- Modal Content -->
+    <div
+        class="bg-white rounded-[2rem] w-full max-w-3xl max-h-[90vh] overflow-hidden shadow-2xl relative z-10 flex flex-col animate-fade-in-up border border-white/20">
+
+        <!-- Header -->
+        <div
+            class="bg-gradient-to-r from-blue-600 to-blue-700 px-8 py-6 flex items-center justify-between shadow-md z-20 shrink-0">
+            <h2 class="text-2xl font-bold text-white flex items-center gap-3">
+                <div class="bg-white/20 p-2 rounded-xl">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-white" fill="none" viewBox="0 0 24 24"
+                        stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
+                    </svg>
+                </div>
+                طلب خدمة من {{ companyName }}
+            </h2>
+            <button (click)="onClose()"
+                class="bg-white/10 hover:bg-white/20 text-white rounded-full p-2 transition-colors">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24"
+                    stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                </svg>
+            </button>
+        </div>
+
+        <!-- Body -->
+        <div class="p-8 overflow-y-auto custom-scrollbar flex-1 bg-gray-50/50">
+            @if (errorMessage()) {
+            <div
+                class="bg-red-50 border border-red-100 text-red-600 p-4 rounded-xl mb-6 flex items-start gap-3 animate-shake">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24"
+                    stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+                <div>
+                    <span class="font-bold block mb-1">تنبيه</span>
+                    <p class="text-sm">{{ errorMessage() }}</p>
+                </div>
+            </div>
+            }
+
+            @if (successMessage()) {
+            <div class="h-full flex flex-col items-center justify-center text-center p-8 animate-fade-in space-y-6">
+                <div class="bg-green-100 p-6 rounded-full inline-block mb-2 shadow-inner">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-16 w-16 text-green-600" fill="none"
+                        viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                    </svg>
+                </div>
+                <div>
+                    <h3 class="text-2xl font-bold text-gray-900 mb-2">{{ successMessage() }}</h3>
+                    <p class="text-gray-500">سيتم التواصل معك قريباً من الشركة.</p>
+                </div>
+            </div>
+            } @else {
+            <form [formGroup]="serviceForm" (ngSubmit)="onSubmit()" class="space-y-8">
+                <!-- Description -->
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100">
+                    <h3
+                        class="text-lg font-bold text-gray-900 mb-5 pb-2 border-b border-gray-50 flex items-center gap-2">
+                        <span
+                            class="bg-blue-100 text-blue-600 w-8 h-8 rounded-lg flex items-center justify-center text-sm font-bold">1</span>
+                        وصف المشكلة
+                    </h3>
+                    <div>
+                        <label class="block text-sm font-bold text-gray-700 mb-2">وصف تفصيلي <span
+                                class="text-red-500">*</span></label>
+                        <textarea formControlName="description" rows="4" placeholder="اشرح المشكلة بالتفصيل..."
+                            class="w-full text-gray-700 px-5 py-3.5 rounded-xl border border-gray-200 bg-gray-50/50 focus:bg-white focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 transition-all outline-none resize-none"
+                            [class.border-red-300]="serviceForm.get('description')?.invalid && serviceForm.get('description')?.touched"></textarea>
+                        @if (serviceForm.get('description')?.invalid && serviceForm.get('description')?.touched) {
+                        <p class="text-red-500 text-xs mt-1.5 font-medium">الوصف مطلوب (20 حرف على الأقل)</p>
+                        }
+                    </div>
+                </div>
+
+                <!-- Questions -->
+                @if (isLoadingQuestions()) {
+                <div class="flex justify-center py-8">
+                    <div class="animate-spin rounded-full h-12 w-12 border-4 border-blue-100 border-t-blue-600"></div>
+                </div>
+                } @else if (questions().length > 0) {
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100">
+                    <h3
+                        class="text-lg font-bold text-gray-900 mb-5 pb-2 border-b border-gray-50 flex items-center gap-2">
+                        <span
+                            class="bg-blue-100 text-blue-600 w-8 h-8 rounded-lg flex items-center justify-center text-sm font-bold">2</span>
+                        تفاصيل إضافية
+                    </h3>
+                    <div class="space-y-5">
+                        @for (question of questions(); track question.id) {
+                        <div>
+                            <label class="block text-sm font-bold text-gray-700 mb-2">{{ question.text }} <span
+                                    class="text-red-500">*</span></label>
+                            <select [formControlName]="'question_' + question.id"
+                                class="w-full text-gray-700 px-5 py-3.5 rounded-xl border border-gray-200 bg-gray-50/50 focus:bg-white focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 transition-all outline-none appearance-none cursor-pointer">
+                                <option value="" disabled selected>-- اختر الإجابة --</option>
+                                @for (answer of question.answers; track answer.id) {
+                                <option [value]="answer.id">{{ answer.text }}</option>
+                                }
+                            </select>
+                            @if (serviceForm.get('question_' + question.id)?.invalid && serviceForm.get('question_' +
+                            question.id)?.touched) {
+                            <p class="text-red-500 text-xs mt-1.5 font-medium">يرجى اختيار إجابة</p>
+                            }
+                        </div>
+                        }
+                    </div>
+                </div>
+                }
+
+                <!-- Preferred Time -->
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100">
+                    <h3
+                        class="text-lg font-bold text-gray-900 mb-5 pb-2 border-b border-gray-50 flex items-center gap-2">
+                        <span
+                            class="bg-blue-100 text-blue-600 w-8 h-8 rounded-lg flex items-center justify-center text-sm font-bold">3</span>
+                        الوقت المفضل
+                    </h3>
+                    <div>
+                        <label class="block text-sm font-bold text-gray-700 mb-2">تاريخ ووقت الزيارة المفضل <span
+                                class="text-red-500">*</span></label>
+                        <input type="datetime-local" formControlName="preferredTime"
+                            class="w-full text-gray-700 px-5 py-3.5 rounded-xl border border-gray-200 bg-gray-50/50 focus:bg-white focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 transition-all outline-none"
+                            [class.border-red-300]="serviceForm.get('preferredTime')?.invalid && serviceForm.get('preferredTime')?.touched">
+                        @if (serviceForm.get('preferredTime')?.invalid && serviceForm.get('preferredTime')?.touched) {
+                        <p class="text-red-500 text-xs mt-1.5 font-medium">يرجى تحديد الوقت المفضل</p>
+                        }
+                    </div>
+                </div>
+
+                <!-- Images -->
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100">
+                    <h3
+                        class="text-lg font-bold text-gray-900 mb-5 pb-2 border-b border-gray-50 flex items-center gap-2">
+                        <span
+                            class="bg-blue-100 text-blue-600 w-8 h-8 rounded-lg flex items-center justify-center text-sm font-bold">4</span>
+                        صور توضيحية (اختياري)
+                    </h3>
+
+                    <div
+                        class="border-2 border-dashed border-gray-200 rounded-2xl p-8 text-center hover:bg-blue-50/50 hover:border-blue-300 transition-all cursor-pointer relative group">
+                        <input type="file" multiple accept="image/*" (change)="onFileSelected($event)"
+                            class="absolute inset-0 w-full h-full opacity-0 cursor-pointer z-10">
+
+                        <div class="group-hover:scale-105 transition-transform duration-300">
+                            <div
+                                class="bg-blue-50 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-3 group-hover:bg-blue-100 transition-colors">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-blue-500" fill="none"
+                                    viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                                </svg>
+                            </div>
+                            <p class="text-gray-900 font-bold text-lg mb-1">اضغط أو اسحب الصور هنا</p>
+                            <p class="text-gray-500 text-sm">ندعم الصيغ PNG, JPG, WEBP</p>
+                        </div>
+                    </div>
+
+                    @if (imagePreviews.length > 0) {
+                    <div class="grid grid-cols-4 sm:grid-cols-5 gap-3 mt-4 animate-fade-in">
+                        @for (img of imagePreviews; track $index) {
+                        <div
+                            class="relative aspect-square bg-gray-100 rounded-xl overflow-hidden border border-gray-200 group hover:border-blue-400 transition-colors shadow-sm">
+                            <img [src]="img" class="w-full h-full object-cover">
+                            <div
+                                class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity">
+                            </div>
+                            <button type="button" (click)="removeImage($index)"
+                                class="absolute top-1 right-1 bg-red-500 hover:bg-red-600 text-white rounded-full p-1 shadow-md opacity-0 group-hover:opacity-100 transition-all transform hover:scale-110">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-3 w-3" viewBox="0 0 20 20"
+                                    fill="currentColor">
+                                    <path fill-rule="evenodd"
+                                        d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z"
+                                        clip-rule="evenodd" />
+                                </svg>
+                            </button>
+                        </div>
+                        }
+                    </div>
+                    }
+                </div>
+            </form>
+            }
+        </div>
+
+        <!-- Footer -->
+        @if (!successMessage()) {
+        <div
+            class="px-8 py-5 border-t border-gray-100 bg-gray-50/80 backdrop-blur-sm flex gap-4 items-center justify-end shrink-0">
+            <button type="button" (click)="onClose()"
+                class="px-6 py-3 bg-white border border-gray-200 hover:bg-gray-50 hover:border-gray-300 text-gray-700 font-bold rounded-xl transition-all shadow-sm">
+                إلغاء
+            </button>
+            <button type="button" (click)="onSubmit()" [disabled]="isLoading() || serviceForm.invalid"
+                class="flex-1 sm:flex-none sm:w-48 bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-6 rounded-xl transition-all shadow-lg hover:shadow-blue-500/30 hover:-translate-y-0.5 disabled:opacity-70 disabled:cursor-not-allowed disabled:transform-none disabled:shadow-none flex items-center justify-center gap-2">
+                @if (isLoading()) {
+                <span
+                    class="inline-block animate-spin rounded-full h-5 w-5 border-2 border-white border-t-transparent"></span>
+                جاري الإرسال...
+                } @else {
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24"
+                    stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" />
+                </svg>
+                إرسال الطلب
+                }
+            </button>
+        </div>
+        }
+    </div>
+</div>

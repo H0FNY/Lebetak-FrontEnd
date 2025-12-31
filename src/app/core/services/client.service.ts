@@ -2,6 +2,7 @@ import { HttpClient } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
 import { Observable } from 'rxjs';
 import { Category, MyPostCard, PostCard, PostView, Urgency } from '../models/client.models';
+import { ServiceQuestion, ServiceAddDTO, ServiceListItem, ServiceProfile } from '../models/service.models';
 
 @Injectable({
     providedIn: 'root'
@@ -32,5 +33,41 @@ export class ClientService {
 
     getPostById(id: number): Observable<PostView> {
         return this.http.get<PostView>(`${this.API_URL}/Post/${id}`);
+    }
+
+    getQuestionsForCategory(categoryId: number): Observable<ServiceQuestion[]> {
+        return this.http.get<ServiceQuestion[]>(`${this.API_URL}/Service/GetQuestionsForCategory/${categoryId}`);
+    }
+
+    addService(serviceData: ServiceAddDTO): Observable<any> {
+        const formData = new FormData();
+        formData.append('Description', serviceData.description);
+        formData.append('PreferredTime', serviceData.preferredTime);
+        formData.append('CompanyId', serviceData.companyId.toString());
+
+        serviceData.answers.forEach((answer, index) => {
+            formData.append(`Answers[${index}].QuestionId`, answer.questionId.toString());
+            formData.append(`Answers[${index}].OptionId`, answer.optionId.toString());
+        });
+
+        if (serviceData.images && serviceData.images.length > 0) {
+            serviceData.images.forEach(image => {
+                formData.append('Images', image);
+            });
+        }
+
+        return this.http.post(`${this.API_URL}/Client/add-service`, formData);
+    }
+
+    getAllForClient(): Observable<ServiceListItem[]> {
+        return this.http.get<ServiceListItem[]>(`${this.API_URL}/Service/getAllForClient`);
+    }
+
+    getAllForCompany(): Observable<ServiceListItem[]> {
+        return this.http.get<ServiceListItem[]>(`${this.API_URL}/Service/getAllForCompany`);
+    }
+
+    getServiceById(id: number): Observable<ServiceProfile> {
+        return this.http.get<ServiceProfile>(`${this.API_URL}/Service/getById/${id}`);
     }
 }

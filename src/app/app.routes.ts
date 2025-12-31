@@ -102,6 +102,18 @@ export const routes: Routes = [
     canActivate: [authGuard]
   },
   {
+    path: 'my-services',
+    title: 'طلبات الخدمات',
+    loadComponent: () => import('./features/services/my-services/my-services').then(m => m.MyServicesComponent),
+    canActivate: [authGuard]
+  },
+  {
+    path: 'services/:id',
+    title: 'تفاصيل الخدمة',
+    loadComponent: () => import('./features/services/service-details/service-details').then(m => m.ServiceDetailsComponent),
+    canActivate: [authGuard]
+  },
+  {
     path: 'home',
     title: 'الرئيسية',
     loadComponent: () => import('./features/home/home').then(c => c.HomeComponent)

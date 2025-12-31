@@ -21,4 +21,16 @@ export class CompanyService {
     getCompanyProject(id: number): Observable<ProjectDetails> {
         return this.http.get<ProjectDetails>(`${this.API_URL}/Company/get-project-profile/${id}`);
     }
+
+    addProject(data: any): Observable<any> {
+        const formData = new FormData();
+        formData.append('TitleOfProject', data.titleOfProject);
+        formData.append('DescriptionOfProject', data.descriptionOfProject);
+        if (data.files && data.files.length > 0) {
+            data.files.forEach((file: File) => {
+                formData.append('Files', file);
+            });
+        }
+        return this.http.post(`${this.API_URL}/Owner/add-project`, formData);
+    }
 }

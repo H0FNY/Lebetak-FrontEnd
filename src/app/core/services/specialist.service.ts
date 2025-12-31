@@ -60,5 +60,17 @@ export class SpecialistService {
         return this.http.get<MyProfileWorker>(`${this.API_URL}/Worker/myProfile`);
     }
 
+    addProject(data: any): Observable<any> {
+        const formData = new FormData();
+        formData.append('TitleOfProject', data.titleOfProject);
+        formData.append('DescriptionOfProject', data.descriptionOfProject);
+        if (data.files && data.files.length > 0) {
+            data.files.forEach((file: File) => {
+                formData.append('Files', file);
+            });
+        }
+        return this.http.post(`${this.API_URL}/Company/add-project`, formData);
+    }
+
 
 }

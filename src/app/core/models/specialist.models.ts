@@ -46,3 +46,9 @@ export interface Specialist {
   categoryName: string;
   skills: string[];
 }
+
+export interface ProjectAddDTO {
+  titleOfProject: string;
+  descriptionOfProject: string;
+  files: File[];
+}

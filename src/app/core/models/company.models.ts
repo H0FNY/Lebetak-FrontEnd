@@ -21,6 +21,8 @@ export interface CompanyProfile {
   panner: string;
   description: string;
   isVerified: boolean;
+  categoryId: number;
+  categoryName: string;
   projects: CompanyProject[];
 }
 

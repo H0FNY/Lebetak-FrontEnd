@@ -25,7 +25,10 @@ export class AuthService {
 
     let storedUser: string | null = null;
     if (this.isBrowser) {
-      storedUser = localStorage.getItem('currentUser');
+      storedUser = localStorage.getItem('currentUser') || sessionStorage.getItem('currentUser');
+      console.log('AuthService: Initializing. isBrowser=true. storedUser found?', !!storedUser);
+    } else {
+      console.log('AuthService: Initializing. isBrowser=false (Server).');
     }
 
     this.currentUserSubject = new BehaviorSubject<UserInfo | null>(
@@ -111,7 +114,9 @@ export class AuthService {
    * Check if user is authenticated
    */
   isAuthenticated(): boolean {
-    return this.hasToken();
+    const hasToken = this.hasToken();
+    console.log('AuthService.isAuthenticated() called. Result:', hasToken);
+    return hasToken;
   }
 
 
@@ -124,6 +129,8 @@ export class AuthService {
     if (!this.isBrowser) {
       return false;
     }
-    return !!(localStorage.getItem('authToken') || sessionStorage.getItem('authToken'));
+    const token = localStorage.getItem('authToken') || sessionStorage.getItem('authToken');
+    console.log('AuthService.hasToken() checking storage. Token found?', !!token);
+    return !!token;
   }
 }

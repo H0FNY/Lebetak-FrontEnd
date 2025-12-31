@@ -2,3 +2,53 @@
 @tailwind components;
 @tailwind utilities;
 
+:root {
+    --primary-gradient: linear-gradient(135deg, #1d4ed8, #4338ca);
+    --glass-bg: rgba(255, 255, 255, 0.7);
+    --glass-border: rgba(255, 255, 255, 0.5);
+}
+
+* {
+    font-family: 'Cairo', 'Outfit', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+    @apply bg-gray-50/50 text-gray-900;
+    scroll-behavior: smooth;
+}
+
+/* Global Scrollbar */
+::-webkit-scrollbar {
+    width: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: #f1f5f9;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 10px;
+    border: 3px solid #f1f5f9;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #94a3b8;
+}
+
+/* Glassmorphism Helpers */
+.glass-effect {
+    @apply backdrop-blur-xl border border-white/50 bg-white/70;
+}
+
+/* Selection */
+::selection {
+    @apply bg-blue-600/10 text-blue-600;
+}
+
+/* Smooth Navigation */
+.nav-link-active {
+    @apply bg-white/10 text-white shadow-sm border border-white/10;
+}
