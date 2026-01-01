@@ -1,46 +1,47 @@
-export interface BaseRegistration {
-    user_name: string;
+// DTOs matching Backend
+export interface AccountRegisterDTO {
+    User_Name: string;
     email: string;
     password: string;
-    phone_number: string;
+    Confirm_Password: string;
+    Phone_Number: string;
+    profileImage?: File | null;
+    latitude: string;
+    longitude: string;
+    Role: string; // 'Client', 'Worker', 'Owner'
+    First_Name: string;
+    Last_Name: string;
 
-    //for perosnal info
-    first_name: string;
-    last_name: string;
+    // Location Region
+    LocationURL?: string; // Optional in DTO but might be needed
+    City: string;
+    Region: string;
+    Street?: string;
+    ApartmentNumber?: string;
 
-    //for address info
-    city: string;
-    region: string;
-    street?: string;
-    apartment_number?: string;
-    location_url?: string;
+    // SSN
+    SSN_FrontImageURL: File; // Required
+    SSN_BackImageURL: File;  // Required
 }
 
-//this is an interface that extends the base registration interface for a less repeated code
-
-export interface workerRegistraction extends BaseRegistration {
-    role: string;
-
-    description: string;
-    category_id: string;
-    worker_skills: string[];  //a list of skills because the worker can have multiple skills  
-
-
-    //files for identifications
-    profile_image: File | null;
-    ssn_front_image_url: File | null;
-    ssn_back_image_url: File | null;
+export interface ClientRegisterDTO extends AccountRegisterDTO {
+    // No extra fields for client in the provided C# code
 }
 
-export interface OwnerRegistration extends BaseRegistration {
-    role: string;
+export interface WorkerRegisterDTO extends AccountRegisterDTO {
+    Description: string;
+    CategoryId: number; // int
+    HourlyPrice: number; // int
+    ExperienceYears: number; // int
+    WorkerSkills?: string[]; // List<string>
+}
 
-    company_name: string;
-    company_description: string;
-    company_field: string;  //the feild of the company
-
+export interface OwnerRegisterDTO extends AccountRegisterDTO {
+    CompaneyName: string;
     LogoImageUrl?: File | null;
     PannerUrl?: File | null;
+    Descreption: string; // Note spelling in C#: 'Descreption'
+    CategoryId: number; // int
 }
 
 // Login interfaces

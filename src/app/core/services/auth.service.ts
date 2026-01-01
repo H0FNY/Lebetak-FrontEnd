@@ -1,7 +1,7 @@
 import { inject, Injectable, PLATFORM_ID } from '@angular/core';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { BehaviorSubject, catchError, Observable, tap, throwError } from 'rxjs';
-import { LoginRequest, LoginResponse, UserInfo } from '../models/auth.models';
+import { LoginRequest, LoginResponse, UserInfo, ClientRegisterDTO, WorkerRegisterDTO, OwnerRegisterDTO, AccountRegisterDTO } from '../models/auth.models';
 import { Router } from '@angular/router';
 import { isPlatformBrowser } from '@angular/common';
 
@@ -9,7 +9,8 @@ import { isPlatformBrowser } from '@angular/common';
   providedIn: 'root',
 })
 export class AuthService {
-  private readonly API_URL = 'https://lebetakv1.runasp.net/api/Account';
+  // private readonly API_URL = 'https://lebetakv1.runasp.net/api/Account';
+  private readonly API_URL = 'http://localhost:5291/api/Account';
 
   private platformId = inject(PLATFORM_ID);
   private http = inject(HttpClient);
@@ -133,4 +134,84 @@ export class AuthService {
     console.log('AuthService.hasToken() checking storage. Token found?', !!token);
     return !!token;
   }
+  /**
+ * Register a new Client
+ */
+  registerClient(data: ClientRegisterDTO): Observable<any> {
+    const formData = this.createFormData(data);
+    return this.http.post(`${this.API_URL}/client-register`, formData);
+  }
+
+  /**
+   * Register a new Worker
+   */
+  registerWorker(data: WorkerRegisterDTO): Observable<any> {
+    const formData = this.createFormData(data);
+    formData.append('Description', data.Description);
+    formData.append('CategoryId', data.CategoryId.toString());
+    formData.append('HourlyPrice', data.HourlyPrice.toString());
+    formData.append('ExperienceYears', data.ExperienceYears.toString());
+
+    if (data.WorkerSkills) {
+      data.WorkerSkills.forEach((skill, index) => {
+        formData.append(`WorkerSkills[${index}]`, skill);
+      });
+    }
+
+    return this.http.post(`${this.API_URL}/worker-register`, formData);
+  }
+
+  /**
+   * Register a new Owner
+   */
+  registerOwner(data: OwnerRegisterDTO): Observable<any> {
+    const formData = this.createFormData(data);
+    formData.append('CompaneyName', data.CompaneyName);
+    formData.append('Descreption', data.Descreption);
+    formData.append('CategoryId', data.CategoryId.toString());
+
+    if (data.LogoImageUrl) {
+      formData.append('LogoImageUrl', data.LogoImageUrl);
+    }
+    if (data.PannerUrl) {
+      formData.append('PannerUrl', data.PannerUrl);
+    }
+
+    return this.http.post(`${this.API_URL}/owner-register`, formData);
+  }
+
+  private createFormData(data: AccountRegisterDTO): FormData {
+    const formData = new FormData();
+    formData.append('User_Name', data.User_Name);
+    formData.append('email', data.email);
+    formData.append('password', data.password);
+    formData.append('Confirm_Password', data.Confirm_Password);
+    formData.append('Phone_Number', data.Phone_Number);
+    formData.append('First_Name', data.First_Name);
+    formData.append('Last_Name', data.Last_Name);
+    formData.append('City', data.City);
+    formData.append('Region', data.Region);
+    formData.append('Latitude', data.latitude);
+    formData.append('Longitude', data.longitude);
+    formData.append('Role', data.Role);
+
+    if (data.Street) formData.append('Street', data.Street);
+    if (data.ApartmentNumber) formData.append('ApartmentNumber', data.ApartmentNumber);
+    if (data.LocationURL) formData.append('LocationURL', data.LocationURL);
+
+    if (data.profileImage) {
+      formData.append('ProfileImage', data.profileImage);
+    }
+    if (data.SSN_FrontImageURL) {
+      formData.append('SSN_FrontImageURL', data.SSN_FrontImageURL);
+    }
+    if (data.SSN_BackImageURL) {
+      formData.append('SSN_BackImageURL', data.SSN_BackImageURL);
+    }
+
+    return formData;
+  }
+
+  // Helper to convert form object to FormData (for partial updates if needed later)
+  // ...
 }

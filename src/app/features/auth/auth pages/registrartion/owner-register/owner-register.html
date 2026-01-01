@@ -1,16 +1,18 @@
 <div class="min-h-screen bg-slate-50 text-slate-800" dir="rtl">
   <div class="min-h-screen flex items-center justify-center px-4 py-8">
-    <div class="w-full max-w-5xl bg-white shadow-2xl rounded-3xl border border-slate-100 overflow-hidden"> 
-      
+    <div class="w-full max-w-5xl bg-white shadow-2xl rounded-3xl border border-slate-100 overflow-hidden">
+
       <!-- Header -->
-      <div class="px-8 sm:px-12 pt-8 pb-6 border-b border-slate-100 flex items-center justify-between bg-gradient-to-r from-emerald-50 to-white">
+      <div
+        class="px-8 sm:px-12 pt-8 pb-6 border-b border-slate-100 flex items-center justify-between bg-gradient-to-r from-emerald-50 to-white">
         <div class="text-right">
           <h1 class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">تسجيل منشأة جديدة</h1>
           <p class="text-base text-slate-500 mt-2">
             انضم إلينا كمزود خدمة وابدأ في استقبال طلبات العملاء.
           </p>
         </div>
-        <div class="hidden sm:flex items-center gap-2 text-sm text-emerald-600 font-medium bg-emerald-50 px-4 py-2 rounded-full border border-emerald-100">
+        <div
+          class="hidden sm:flex items-center gap-2 text-sm text-emerald-600 font-medium bg-emerald-50 px-4 py-2 rounded-full border border-emerald-100">
           <span class="h-2.5 w-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
           <span>معلوماتك محمية</span>
         </div>
@@ -19,316 +21,411 @@
       <!-- Creative Progress Indicator -->
       <div class="px-8 sm:px-12 py-8 bg-slate-50/50">
         <div class="relative">
-            <!-- Progress Bar Background -->
-            <div class="absolute top-1/2 left-0 w-full h-1 bg-slate-200 rounded-full -translate-y-1/2 z-0"></div>
-            <!-- Progress Bar Fill -->
-            <div class="absolute top-1/2 right-0 h-1 bg-gradient-to-l from-emerald-600 to-teal-600 rounded-full -translate-y-1/2 z-0 transition-all duration-500 ease-out"
-                 [style.width.%]="(currentStep - 1) / (totalSteps - 1) * 100"></div>
-            
-            <div class="relative z-10 flex justify-between w-full">
-                <!-- Step 1 -->
-                <div class="flex flex-col items-center cursor-pointer group" (click)="currentStep > 1 && currentStep = 1"> 
-                    <div class="w-10 h-10 rounded-full flex items-center justify-center text-sm font-bold border-4 transition-all duration-300"
-                        [ngClass]="{
-                            'bg-white border-emerald-600 text-emerald-600 shadow-lg scale-110': currentStep === 1,
-                            'bg-emerald-600 border-emerald-600 text-white': currentStep > 1,
-                            'bg-slate-100 border-slate-200 text-slate-400': currentStep < 1
-                        }">
-                        @if (currentStep <= 1) { <span>1</span> }
-                        @if (currentStep > 1) { <span>✓</span> }
-                    </div>
-                    <span class="mt-3 text-xs font-semibold transition-colors duration-300"
-                        [ngClass]="currentStep >= 1 ? 'text-emerald-900' : 'text-slate-400'">
-                        الحساب
-                    </span>
-                </div>
-                <!-- Step 2 -->
-                <div class="flex flex-col items-center">
-                    <div class="w-10 h-10 rounded-full flex items-center justify-center text-sm font-bold border-4 transition-all duration-300"
-                         [ngClass]="{
-                            'bg-white border-emerald-600 text-emerald-600 shadow-lg scale-110': currentStep === 2,
-                            'bg-emerald-600 border-emerald-600 text-white': currentStep > 2,
-                            'bg-slate-100 border-slate-200 text-slate-400': currentStep < 2
-                         }">
-                        @if (currentStep <= 2) { <span>2</span> }
-                        @if (currentStep > 2) { <span>✓</span> }
-                    </div>
-                    <span class="mt-3 text-xs font-semibold transition-colors duration-300"
-                        [ngClass]="currentStep >= 2 ? 'text-emerald-900' : 'text-slate-400'">
-                        المنشأة
-                    </span>
-                </div>
-                <!-- Step 3 -->
-                <div class="flex flex-col items-center">
-                     <div class="w-10 h-10 rounded-full flex items-center justify-center text-sm font-bold border-4 transition-all duration-300"
-                         [ngClass]="{
-                            'bg-white border-emerald-600 text-emerald-600 shadow-lg scale-110': currentStep === 3,
-                            'bg-emerald-600 border-emerald-600 text-white': currentStep > 3,
-                            'bg-slate-100 border-slate-200 text-slate-400': currentStep < 3
-                         }">
-                        @if (currentStep <= 3) { <span>3</span> }
-                        @if (currentStep > 3) { <span>✓</span> }
-                    </div>
-                    <span class="mt-3 text-xs font-semibold transition-colors duration-300"
-                        [ngClass]="currentStep >= 3 ? 'text-emerald-900' : 'text-slate-400'">
-                        العنوان
-                    </span>
-                </div>
-                <!-- Step 4 -->
-                <div class="flex flex-col items-center">
-                    <div class="w-10 h-10 rounded-full flex items-center justify-center text-sm font-bold border-4 transition-all duration-300"
-                         [ngClass]="{
-                            'bg-white border-emerald-600 text-emerald-600 shadow-lg scale-110': currentStep === 4,
-                            'bg-emerald-600 border-emerald-600 text-white': currentStep > 4,
-                            'bg-slate-100 border-slate-200 text-slate-400': currentStep < 4
-                         }">
-                        4
-                    </div>
-                     <span class="mt-3 text-xs font-semibold transition-colors duration-300"
-                        [ngClass]="currentStep >= 4 ? 'text-emerald-900' : 'text-slate-400'">
-                        المراجعة
-                    </span>
-                </div>
+          <!-- Progress Bar Background -->
+          <div class="absolute top-1/2 left-0 w-full h-1 bg-slate-200 rounded-full -translate-y-1/2 z-0"></div>
+          <!-- Progress Bar Fill -->
+          <div
+            class="absolute top-1/2 right-0 h-1 bg-gradient-to-l from-emerald-600 to-teal-600 rounded-full -translate-y-1/2 z-0 transition-all duration-500 ease-out"
+            [style.width.%]="(currentStep - 1) / (totalSteps - 1) * 100"></div>
+
+          <div class="relative z-10 flex justify-between w-full">
+            <!-- Steps Loop (1 to 6) -->
+            @for (step of [1, 2, 3, 4, 5, 6]; track step) {
+            <div class="flex flex-col items-center cursor-pointer group">
+              <div
+                class="w-10 h-10 rounded-full flex items-center justify-center text-sm font-bold border-4 transition-all duration-300"
+                [ngClass]="{
+                              'bg-white border-emerald-600 text-emerald-600 shadow-lg scale-110': currentStep === step,
+                              'bg-emerald-600 border-emerald-600 text-white': currentStep > step,
+                              'bg-slate-100 border-slate-200 text-slate-400': currentStep < step
+                          }">
+                @if (currentStep <= step) { <span>{{step}}</span> }
+                  @if (currentStep > step) { <span>✓</span> }
+              </div>
+              <span class="mt-3 text-xs font-semibold transition-colors duration-300 hidden sm:block"
+                [ngClass]="currentStep >= step ? 'text-emerald-900' : 'text-slate-400'">
+                @switch (step) {
+                @case (1) { الحساب }
+                @case (2) { الشخصية }
+                @case (3) { المنشأة }
+                @case (4) { العنوان }
+                @case (5) { التوثيق }
+                @case (6) { المراجعة }
+                }
+              </span>
             </div>
+            }
+          </div>
         </div>
       </div>
 
       <!-- Global Error -->
       @if (registerForm.errors?.['passwordMismatch'] && (f['password'].touched || f['Confirm_Password'].touched)) {
-        <div class="mx-8 sm:mx-12 mt-6 p-4 bg-red-50 border border-red-100 rounded-xl text-right flex items-center gap-3">
-             <svg class="w-5 h-5 text-red-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
-          <p class="text-sm font-medium text-red-600">كلمة المرور وتأكيد كلمة المرور غير متطابقين.</p>
-        </div>
+      <div class="mx-8 sm:mx-12 mt-6 p-4 bg-red-50 border border-red-100 rounded-xl text-right flex items-center gap-3">
+        <svg class="w-5 h-5 text-red-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+            d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+        </svg>
+        <p class="text-sm font-medium text-red-600">كلمة المرور وتأكيد كلمة المرور غير متطابقين.</p>
+      </div>
       }
 
       <!-- Form -->
       <form [formGroup]="registerForm" (ngSubmit)="onSubmit()" class="px-8 sm:px-12 py-8">
-        
+
         <!-- SECTION 1: Account Info -->
         @if (currentStep === 1) {
-          <section class="form-step space-y-6 animate-fadeIn">
-            <div class="grid md:grid-cols-2 gap-6">
-              
-              <!-- User_Name -->
-              <div class="group">
-                <label for="User_Name" class="block text-sm font-semibold text-slate-900 mb-2 text-right group-focus-within:text-emerald-600 transition-colors">اسم المستخدم</label>
-                <input id="User_Name" formControlName="User_Name" type="text"
-                  class="w-full rounded-xl border border-slate-200 bg-white text-slate-900 px-4 py-3 text-base focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600 transition-all duration-300 placeholder:text-slate-300 hover:border-slate-300"
-                  placeholder="أدخل اسم المستخدم"
-                  [ngClass]="{'border-red-500': f['User_Name'].invalid && f['User_Name'].touched}" />
-                @if (f['User_Name'].invalid && f['User_Name'].touched) {
-                  <div class="text-red-500 text-xs mt-1.5 text-right font-medium">
-                    @if (f['User_Name'].errors?.['required']) { <div>اسم المستخدم مطلوب</div> }
-                    @if (f['User_Name'].errors?.['pattern']) { <div>أحرف إنجليزية وأرقام فقط</div> }
-                  </div>
-                }
-              </div>
+        <section class="form-step space-y-6 animate-fadeIn">
+          <div class="grid md:grid-cols-2 gap-6">
 
-              <!-- email -->
-              <div class="group">
-                <label for="email" class="block text-sm font-semibold text-slate-900 mb-2 text-right group-focus-within:text-emerald-600 transition-colors">البريد الإلكتروني</label>
-                <input id="email" formControlName="email" type="email"
-                  class="w-full rounded-xl border border-slate-200 bg-white text-slate-900 px-4 py-3 text-base focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600 transition-all duration-300 placeholder:text-slate-300 hover:border-slate-300"
-                  placeholder="name@company.com"
-                  [ngClass]="{'border-red-500': f['email'].invalid && f['email'].touched}" />
-                @if (f['email'].invalid && f['email'].touched) {
-                  <div class="text-red-500 text-xs mt-1.5 text-right font-medium">بريد إلكتروني غير صحيح</div>
-                }
+            <!-- User_Name -->
+            <div class="group">
+              <label for="User_Name"
+                class="block text-sm font-semibold text-slate-900 mb-2 text-right group-focus-within:text-emerald-600 transition-colors">اسم
+                المستخدم</label>
+              <input id="User_Name" formControlName="User_Name" type="text"
+                class="w-full rounded-xl border border-slate-200 bg-white text-slate-900 px-4 py-3 text-base focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600 transition-all duration-300 placeholder:text-slate-300 hover:border-slate-300"
+                placeholder="أدخل اسم المستخدم"
+                [ngClass]="{'border-red-500': f['User_Name'].invalid && f['User_Name'].touched}" />
+              @if (f['User_Name'].invalid && f['User_Name'].touched) {
+              <div class="text-red-500 text-xs mt-1.5 text-right font-medium">
+                @if (f['User_Name'].errors?.['required']) { <div>اسم المستخدم مطلوب</div> }
+                @if (f['User_Name'].errors?.['pattern']) { <div>أحرف إنجليزية وأرقام فقط</div> }
               </div>
-
-              <!-- password -->
-              <div class="group">
-                <label for="password" class="block text-sm font-semibold text-slate-900 mb-2 text-right group-focus-within:text-emerald-600 transition-colors">كلمة المرور</label>
-                <input id="password" formControlName="password" type="password"
-                  class="w-full rounded-xl border border-slate-200 bg-white text-slate-900 px-4 py-3 text-base focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600 transition-all duration-300 placeholder:text-slate-300 hover:border-slate-300"
-                  placeholder="••••••"
-                  [ngClass]="{'border-red-500': f['password'].invalid && f['password'].touched}" />
-                @if (f['password'].invalid && f['password'].touched) {
-                  <div class="text-red-500 text-xs mt-1.5 text-right font-medium">
-                    يجب أن تحتوي على حرف كبير و 6 أحرف صغيرة
-                  </div>
-                }
-              </div>
-
-              <!-- Confirm Password -->
-              <div class="group">
-                <label for="Confirm_Password" class="block text-sm font-semibold text-slate-900 mb-2 text-right group-focus-within:text-emerald-600 transition-colors">تأكيد كلمة المرور</label>
-                <input id="Confirm_Password" formControlName="Confirm_Password" type="password"
-                  class="w-full rounded-xl border border-slate-200 bg-white text-slate-900 px-4 py-3 text-base focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600 transition-all duration-300 placeholder:text-slate-300 hover:border-slate-300"
-                  placeholder="••••••"
-                  [ngClass]="{'border-red-500': f['Confirm_Password'].invalid && f['Confirm_Password'].touched}" />
-              </div>
-
-              <!-- Phone Number -->
-              <div class="group md:col-span-2">
-                <label for="Phone_Number" class="block text-sm font-semibold text-slate-900 mb-2 text-right group-focus-within:text-emerald-600 transition-colors">رقم الهاتف</label>
-                <input id="Phone_Number" formControlName="Phone_Number" type="tel"
-                  class="w-full rounded-xl border border-slate-200 bg-white text-slate-900 px-4 py-3 text-base focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600 transition-all duration-300 placeholder:text-slate-300 hover:border-slate-300"
-                  placeholder="01xxxxxxxxx"
-                  [ngClass]="{'border-red-500': f['Phone_Number'].invalid && f['Phone_Number'].touched}" />
-                @if (f['Phone_Number'].invalid && f['Phone_Number'].touched) {
-                  <div class="text-red-500 text-xs mt-1.5 text-right font-medium">رقم الهاتف مطلوب (11 رقم)</div>
-                }
-              </div>
+              }
             </div>
-          </section>
+
+            <!-- email -->
+            <div class="group">
+              <label for="email"
+                class="block text-sm font-semibold text-slate-900 mb-2 text-right group-focus-within:text-emerald-600 transition-colors">البريد
+                الإلكتروني</label>
+              <input id="email" formControlName="email" type="email"
+                class="w-full rounded-xl border border-slate-200 bg-white text-slate-900 px-4 py-3 text-base focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600 transition-all duration-300 placeholder:text-slate-300 hover:border-slate-300"
+                placeholder="name@company.com"
+                [ngClass]="{'border-red-500': f['email'].invalid && f['email'].touched}" />
+              @if (f['email'].invalid && f['email'].touched) {
+              <div class="text-red-500 text-xs mt-1.5 text-right font-medium">بريد إلكتروني غير صحيح</div>
+              }
+            </div>
+
+            <!-- password -->
+            <div class="group">
+              <label for="password"
+                class="block text-sm font-semibold text-slate-900 mb-2 text-right group-focus-within:text-emerald-600 transition-colors">كلمة
+                المرور</label>
+              <input id="password" formControlName="password" type="password"
+                class="w-full rounded-xl border border-slate-200 bg-white text-slate-900 px-4 py-3 text-base focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600 transition-all duration-300 placeholder:text-slate-300 hover:border-slate-300"
+                placeholder="••••••" [ngClass]="{'border-red-500': f['password'].invalid && f['password'].touched}" />
+              @if (f['password'].invalid && f['password'].touched) {
+              <div class="text-red-500 text-xs mt-1.5 text-right font-medium">
+                يجب أن تحتوي على حرف كبير و 6 أحرف صغيرة
+              </div>
+              }
+            </div>
+
+            <!-- Confirm Password -->
+            <div class="group">
+              <label for="Confirm_Password"
+                class="block text-sm font-semibold text-slate-900 mb-2 text-right group-focus-within:text-emerald-600 transition-colors">تأكيد
+                كلمة المرور</label>
+              <input id="Confirm_Password" formControlName="Confirm_Password" type="password"
+                class="w-full rounded-xl border border-slate-200 bg-white text-slate-900 px-4 py-3 text-base focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600 transition-all duration-300 placeholder:text-slate-300 hover:border-slate-300"
+                placeholder="••••••"
+                [ngClass]="{'border-red-500': f['Confirm_Password'].invalid && f['Confirm_Password'].touched}" />
+            </div>
+
+            <!-- Phone Number -->
+            <div class="group md:col-span-2">
+              <label for="Phone_Number"
+                class="block text-sm font-semibold text-slate-900 mb-2 text-right group-focus-within:text-emerald-600 transition-colors">رقم
+                الهاتف</label>
+              <input id="Phone_Number" formControlName="Phone_Number" type="tel"
+                class="w-full rounded-xl border border-slate-200 bg-white text-slate-900 px-4 py-3 text-base focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600 transition-all duration-300 placeholder:text-slate-300 hover:border-slate-300"
+                placeholder="01xxxxxxxxx"
+                [ngClass]="{'border-red-500': f['Phone_Number'].invalid && f['Phone_Number'].touched}" />
+              @if (f['Phone_Number'].invalid && f['Phone_Number'].touched) {
+              <div class="text-red-500 text-xs mt-1.5 text-right font-medium">رقم الهاتف مطلوب (11 رقم)</div>
+              }
+            </div>
+          </div>
+        </section>
         }
 
-        <!-- SECTION 2: Business Info -->
+        <!-- SECTION 2: Personal Info -->
         @if (currentStep === 2) {
-          <section class="form-step space-y-6 animate-fadeIn">
-            <div class="grid md:grid-cols-2 gap-6">
-              <!-- Company Name -->
-              <div class="group">
-                <label for="Company_Name" class="block text-sm font-semibold text-slate-900 mb-2 text-right group-focus-within:text-emerald-600 transition-colors">اسم المنشأة</label>
-                <input id="Company_Name" formControlName="Company_Name" type="text"
-                  class="w-full rounded-xl border border-slate-200 bg-white text-slate-900 px-4 py-3 text-base focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600 transition-all duration-300 placeholder:text-slate-300 hover:border-slate-300"
-                  [ngClass]="{'border-red-500': f['Company_Name'].invalid && f['Company_Name'].touched}" />
-                @if (f['Company_Name'].invalid && f['Company_Name'].touched) {
-                  <div class="text-red-500 text-xs mt-1.5 text-right font-medium">اسم المنشأة مطلوب</div>
-                }
-              </div>
-
-              <!-- Commercial Record -->
-              <div class="group">
-<label for="Commercial_Record" class="block text-sm font-semibold text-slate-900 mb-2 text-right group-focus-within:text-emerald-600 transition-colors">رقم السجل التجاري</label>                <input id="Commercial_Record" formControlName="Commercial_Record" type="text"
-                  class="w-full rounded-xl border border-slate-200 bg-white text-slate-900 px-4 py-3 text-base focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600 transition-all duration-300 placeholder:text-slate-300 hover:border-slate-300"
-                  [ngClass]="{'border-red-500': f['Commercial_Record'].invalid && f['Commercial_Record'].touched}" />
-                  @if (f['Commercial_Record'].invalid && f['Commercial_Record'].touched) {
-                    <div class="text-red-500 text-xs mt-1.5 text-right font-medium">السجل التجاري مطلوب</div>
-                  }
-              </div>
-
-               <!-- Business Type -->
-               <div class="group md:col-span-2">
-                <label for="Business_Type" class="block text-sm font-semibold text-slate-900 mb-2 text-right group-focus-within:text-emerald-600 transition-colors">نوع النشاط</label>
-                <select id="Business_Type" formControlName="Business_Type" 
-                  class="w-full rounded-xl border border-slate-200 bg-white text-slate-900 px-4 py-3 text-base focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600 transition-all duration-300 text-slate-600">
-                  <option value="" disabled selected>اختر نوع النشاط</option>
-                  <option value="contracting">مقاولات</option>
-                  <option value="maintenance">صيانة وتشغيل</option>
-                  <option value="supplies">تتوريدات</option>
-                  <option value="other">أخرى</option>
-                </select>
-                @if (f['Business_Type'].invalid && f['Business_Type'].touched) {
-                  <div class="text-red-500 text-xs mt-1.5 text-right font-medium">يرجى اختيار النشاط</div>
-                }
-              </div>
+        <section class="form-step space-y-6 animate-fadeIn">
+          <div class="grid md:grid-cols-2 gap-6">
+            <!-- First Name -->
+            <div class="group">
+              <label for="First_Name"
+                class="block text-sm font-semibold text-slate-900 mb-2 text-right group-focus-within:text-emerald-600 transition-colors">الاسم
+                الأول</label>
+              <input id="First_Name" formControlName="First_Name" type="text"
+                class="w-full rounded-xl border border-slate-200 bg-white text-slate-900 px-4 py-3 text-base focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600 transition-all duration-300 placeholder:text-slate-300 hover:border-slate-300"
+                [ngClass]="{'border-red-500': f['First_Name'].invalid && f['First_Name'].touched}" />
+              @if (f['First_Name'].invalid && f['First_Name'].touched) {
+              <div class="text-red-500 text-xs mt-1.5 text-right font-medium">الاسم الأول مطلوب</div>
+              }
             </div>
-          </section>
+            <!-- Last Name -->
+            <div class="group">
+              <label for="Last_Name"
+                class="block text-sm font-semibold text-slate-900 mb-2 text-right group-focus-within:text-emerald-600 transition-colors">اسم
+                العائلة</label>
+              <input id="Last_Name" formControlName="Last_Name" type="text"
+                class="w-full rounded-xl border border-slate-200 bg-white text-slate-900 px-4 py-3 text-base focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600 transition-all duration-300 placeholder:text-slate-300 hover:border-slate-300"
+                [ngClass]="{'border-red-500': f['Last_Name'].invalid && f['Last_Name'].touched}" />
+              @if (f['Last_Name'].invalid && f['Last_Name'].touched) {
+              <div class="text-red-500 text-xs mt-1.5 text-right font-medium">اسم العائلة مطلوب</div>
+              }
+            </div>
+          </div>
+        </section>
         }
 
-        <!-- SECTION 3: Address -->
+        <!-- SECTION 3: Business Info -->
         @if (currentStep === 3) {
-          <section class="form-step space-y-6 animate-fadeIn">
-            <div class="grid md:grid-cols-2 gap-6">
-              <!-- City -->
-              <div class="group">
-                <label class="block text-sm font-semibold text-slate-900 mb-2 text-right group-focus-within:text-emerald-600 transition-colors">المدينة</label>
-                <input formControlName="City" type="text"
-                  class="w-full rounded-xl border border-slate-200 bg-white text-slate-900 px-4 py-3 text-base focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600 transition-all duration-300"
-                  [ngClass]="{'border-red-500': f['City'].invalid && f['City'].touched}" />
-                @if (f['City'].invalid && f['City'].touched) {
-                  <div class="text-red-500 text-xs mt-1.5 text-right font-medium">المدينة مطلوبة</div>
-                }
-              </div>
-              <!-- Region -->
-              <div class="group">
-                <label class="block text-sm font-semibold text-slate-900 mb-2 text-right group-focus-within:text-emerald-600 transition-colors">المنطقة</label>
-                <input formControlName="Region" type="text"
-                  class="w-full rounded-xl border border-slate-200 bg-white text-slate-900 px-4 py-3 text-base focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600 transition-all duration-300"
-                  [ngClass]="{'border-red-500': f['Region'].invalid && f['Region'].touched}" />
-              </div>
-              <!-- Street -->
-              <div class="group">
-                <label class="block text-sm font-semibold text-slate-900 mb-2 text-right group-focus-within:text-emerald-600 transition-colors">الشارع</label>
-                <input formControlName="Street" type="text"
-                  class="w-full rounded-xl border border-slate-200 bg-white text-slate-900 px-4 py-3 text-base focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600 transition-all duration-300"
-                  [ngClass]="{'border-red-500': f['Street'].invalid && f['Street'].touched}" />
-              </div>
-              <!-- Building Info -->
-              <div class="group">
-                <label class="block text-sm font-semibold text-slate-900 mb-2 text-right group-focus-within:text-emerald-600 transition-colors">رقم المبنى (اختياري)</label>
-                <input formControlName="Building_Number" type="text"
-                  class="w-full rounded-xl border border-slate-200 bg-white text-slate-900 px-4 py-3 text-base focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600 transition-all duration-300" />
-              </div>
+        <section class="form-step space-y-6 animate-fadeIn">
+          <div class="grid md:grid-cols-2 gap-6">
+            <!-- Company Name -->
+            <div class="group">
+              <label for="CompaneyName"
+                class="block text-sm font-semibold text-slate-900 mb-2 text-right group-focus-within:text-emerald-600 transition-colors">اسم
+                المنشأة</label>
+              <input id="CompaneyName" formControlName="CompaneyName" type="text"
+                class="w-full rounded-xl border border-slate-200 bg-white text-slate-900 px-4 py-3 text-base focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600 transition-all duration-300 placeholder:text-slate-300 hover:border-slate-300"
+                [ngClass]="{'border-red-500': f['CompaneyName'].invalid && f['CompaneyName'].touched}" />
+              @if (f['CompaneyName'].invalid && f['CompaneyName'].touched) {
+              <div class="text-red-500 text-xs mt-1.5 text-right font-medium">اسم المنشأة مطلوب</div>
+              }
             </div>
-          </section>
+
+            <!-- CategoryId -->
+            <div class="group">
+              <label for="CategoryId"
+                class="block text-sm font-semibold text-slate-900 mb-2 text-right group-focus-within:text-emerald-600 transition-colors">نوع
+                النشاط</label>
+              <select id="CategoryId" formControlName="CategoryId"
+                class="w-full rounded-xl border border-slate-200 bg-white text-slate-900 px-4 py-3 text-base focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600 transition-all duration-300 text-slate-600"
+                [ngClass]="{'border-red-500': f['CategoryId'].invalid && f['CategoryId'].touched}">
+                <option value="" disabled selected>اختر نوع النشاط</option>
+                @for (cat of categories; track cat.id) {
+                <option [value]="cat.id">{{ cat.name }}</option>
+                }
+              </select>
+              @if (f['CategoryId'].invalid && f['CategoryId'].touched) {
+              <div class="text-red-500 text-xs mt-1.5 text-right font-medium">يرجى اختيار النشاط</div>
+              }
+            </div>
+
+            <!-- Description -->
+            <div class="group md:col-span-2">
+              <label for="Descreption"
+                class="block text-sm font-semibold text-slate-900 mb-2 text-right group-focus-within:text-emerald-600 transition-colors">وصف
+                المنشأة</label>
+              <textarea id="Descreption" formControlName="Descreption" rows="4"
+                class="w-full rounded-xl border border-slate-200 bg-white text-slate-900 px-4 py-3 text-base focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600 transition-all duration-300 placeholder:text-slate-300 hover:border-slate-300"
+                placeholder="اكتب نبذة عن الشركة وخدماتها..."
+                [ngClass]="{'border-red-500': f['Descreption'].invalid && f['Descreption'].touched}"></textarea>
+              @if (f['Descreption'].invalid && f['Descreption'].touched) {
+              <div class="text-red-500 text-xs mt-1.5 text-right font-medium">الوصف مطلوب</div>
+              }
+            </div>
+          </div>
+        </section>
         }
 
-        <!-- SECTION 4: Review -->
+        <!-- SECTION 4: Address -->
         @if (currentStep === 4) {
-          <section class="form-step space-y-6 animate-fadeIn">
-            <div class="bg-slate-50/80 rounded-2xl p-6 sm:p-8 space-y-8 border border-slate-100">
-              
-              <!-- Review: Account -->
-              <div>
-                <h3 class="text-lg font-bold text-slate-900 mb-4 text-right flex items-center gap-2">
-                  <span class="w-1.5 h-6 bg-emerald-600 rounded-full"></span>
-                  معلومات الحساب
-                </h3>
-                <div class="bg-white rounded-xl p-6 shadow-sm border border-slate-100 grid md:grid-cols-2 gap-6 text-right">
-                  <div>
-                    <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">اسم المستخدم</span>
-                    <p class="text-base font-medium text-slate-900 mt-1">{{ registerForm.get('User_Name')?.value }}</p>
-                  </div>
-                  <div>
-                    <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">البريد الإلكتروني</span>
-                    <p class="text-base font-medium text-slate-900 mt-1">{{ registerForm.get('email')?.value }}</p>
-                  </div>
-                  <div>
-                    <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">رقم الهاتف</span>
-                    <p class="text-base font-medium text-slate-900 mt-1">{{ registerForm.get('Phone_Number')?.value }}</p>
-                  </div>
-                </div>
-              </div>
+        <section class="form-step space-y-6 animate-fadeIn">
+          <div class="grid md:grid-cols-2 gap-6">
+            <!-- City -->
+            <div class="group">
+              <label
+                class="block text-sm font-semibold text-slate-900 mb-2 text-right group-focus-within:text-emerald-600 transition-colors">المدينة</label>
+              <input formControlName="City" type="text"
+                class="w-full rounded-xl border border-slate-200 bg-white text-slate-900 px-4 py-3 text-base focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600 transition-all duration-300"
+                [ngClass]="{'border-red-500': f['City'].invalid && f['City'].touched}" />
+              @if (f['City'].invalid && f['City'].touched) {
+              <div class="text-red-500 text-xs mt-1.5 text-right font-medium">المدينة مطلوبة</div>
+              }
+            </div>
+            <!-- Region -->
+            <div class="group">
+              <label
+                class="block text-sm font-semibold text-slate-900 mb-2 text-right group-focus-within:text-emerald-600 transition-colors">المنطقة</label>
+              <input formControlName="Region" type="text"
+                class="w-full rounded-xl border border-slate-200 bg-white text-slate-900 px-4 py-3 text-base focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600 transition-all duration-300"
+                [ngClass]="{'border-red-500': f['Region'].invalid && f['Region'].touched}" />
+            </div>
+            <!-- Street -->
+            <div class="group">
+              <label
+                class="block text-sm font-semibold text-slate-900 mb-2 text-right group-focus-within:text-emerald-600 transition-colors">الشارع</label>
+              <input formControlName="Street" type="text"
+                class="w-full rounded-xl border border-slate-200 bg-white text-slate-900 px-4 py-3 text-base focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600 transition-all duration-300"
+                [ngClass]="{'border-red-500': f['Street'].invalid && f['Street'].touched}" />
+            </div>
+            <!-- Building Info -->
+            <div class="group">
+              <label
+                class="block text-sm font-semibold text-slate-900 mb-2 text-right group-focus-within:text-emerald-600 transition-colors">رقم
+                المبنى (اختياري)</label>
+              <input formControlName="ApartmentNumber" type="text"
+                class="w-full rounded-xl border border-slate-200 bg-white text-slate-900 px-4 py-3 text-base focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600 transition-all duration-300" />
+            </div>
 
-              <!-- Review: Business -->
-              <div>
-                <h3 class="text-lg font-bold text-slate-900 mb-4 text-right flex items-center gap-2">
-                  <span class="w-1.5 h-6 bg-teal-600 rounded-full"></span>
-                  بيانات المنشأة
-                </h3>
-                <div class="bg-white rounded-xl p-6 shadow-sm border border-slate-100 grid md:grid-cols-2 gap-6 text-right">
-                  <div>
-                    <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">اسم المنشأة</span>
-                    <p class="text-base font-medium text-slate-900 mt-1">{{ registerForm.get('Company_Name')?.value }}</p>
-                  </div>
-                  <div>
-                    <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">السجل التجاري</span>
-                    <p class="text-base font-medium text-slate-900 mt-1">{{ registerForm.get('Commercial_Record')?.value }}</p>
-                  </div>
-                  <div>
-                     <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">نوع النشاط</span>
-                     <p class="text-base font-medium text-slate-900 mt-1">{{ registerForm.get('Business_Type')?.value }}</p>
-                   </div>
-                </div>
-              </div>
+            <!-- Location URL -->
+            <div class="group md:col-span-2">
+              <label
+                class="block text-sm font-semibold text-slate-900 mb-2 text-right group-focus-within:text-emerald-600 transition-colors">رابط
+                الموقع (Google Maps)</label>
+              <input formControlName="LocationURL" type="url" placeholder="https://maps.google.com/..."
+                class="w-full rounded-xl border border-slate-200 bg-white text-slate-900 px-4 py-3 text-base focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600 transition-all duration-300 text-left"
+                style="direction: ltr;" />
+            </div>
+          </div>
+        </section>
+        }
 
-              <!-- Review: Address -->
-              <div>
-                <h3 class="text-lg font-bold text-slate-900 mb-4 text-right flex items-center gap-2">
-                  <span class="w-1.5 h-6 bg-green-600 rounded-full"></span>
-                  بيانات العنوان
-                </h3>
-                <div class="bg-white rounded-xl p-6 shadow-sm border border-slate-100 grid md:grid-cols-2 gap-6 text-right">
-                   <div>
-                     <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">المدينة</span>
-                     <p class="text-base font-medium text-slate-900 mt-1">{{ registerForm.get('City')?.value }}</p>
-                   </div>
-                   <div>
-                     <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">الشارع</span>
-                     <p class="text-base font-medium text-slate-900 mt-1">{{ registerForm.get('Street')?.value }}</p>
-                   </div>
+        <!-- SECTION 5: Files -->
+        @if (currentStep === 5) {
+        <section class="form-step space-y-6 animate-fadeIn">
+          <!-- Profile Image -->
+          <div class="group">
+            <label class="block text-sm font-semibold text-slate-900 mb-2 text-right">الصورة الشخصية (للمالك)</label>
+            <input type="file" (change)="onFileSelect($event, 'profile')" accept="image/*"
+              class="w-full block text-sm text-slate-500 file:ml-4 file:py-3 file:px-6 file:rounded-xl file:border-0 file:text-sm file:font-semibold file:bg-emerald-50 file:text-emerald-700 hover:file:bg-emerald-100 transition-all cursor-pointer border border-slate-200 rounded-xl" />
+          </div>
+
+          <!-- SSN Images -->
+          <div class="grid md:grid-cols-2 gap-6">
+            <div class="group">
+              <label class="block text-sm font-semibold text-slate-900 mb-2 text-right">صورة البطاقة (أمام)</label>
+              <input type="file" (change)="onFileSelect($event, 'ssnFront')" accept="image/*"
+                class="w-full block text-sm text-slate-500 file:ml-4 file:py-3 file:px-6 file:rounded-xl file:border-0 file:text-sm file:font-semibold file:bg-emerald-50 file:text-emerald-700 hover:file:bg-emerald-100 transition-all cursor-pointer border border-slate-200 rounded-xl" />
+            </div>
+            <div class="group">
+              <label class="block text-sm font-semibold text-slate-900 mb-2 text-right">صورة البطاقة (خلف)</label>
+              <input type="file" (change)="onFileSelect($event, 'ssnBack')" accept="image/*"
+                class="w-full block text-sm text-slate-500 file:ml-4 file:py-3 file:px-6 file:rounded-xl file:border-0 file:text-sm file:font-semibold file:bg-emerald-50 file:text-emerald-700 hover:file:bg-emerald-100 transition-all cursor-pointer border border-slate-200 rounded-xl" />
+            </div>
+            @if (!ssnFront || !ssnBack) {
+            <div class="md:col-span-2 text-red-500 text-sm font-medium text-right">يرجى رفع صور البطاقة الشخصية.</div>
+            }
+          </div>
+
+          <!-- Company Files -->
+          <div class="grid md:grid-cols-2 gap-6 pt-6 border-t border-slate-100">
+            <div class="group">
+              <label class="block text-sm font-semibold text-slate-900 mb-2 text-right">شعار الشركة (اختياري)</label>
+              <input type="file" (change)="onFileSelect($event, 'logo')" accept="image/*"
+                class="w-full block text-sm text-slate-500 file:ml-4 file:py-3 file:px-6 file:rounded-xl file:border-0 file:text-sm file:font-semibold file:bg-slate-50 file:text-slate-700 hover:file:bg-slate-100 transition-all cursor-pointer border border-slate-200 rounded-xl" />
+            </div>
+            <div class="group">
+              <label class="block text-sm font-semibold text-slate-900 mb-2 text-right">بانر الشركة (اختياري)</label>
+              <input type="file" (change)="onFileSelect($event, 'banner')" accept="image/*"
+                class="w-full block text-sm text-slate-500 file:ml-4 file:py-3 file:px-6 file:rounded-xl file:border-0 file:text-sm file:font-semibold file:bg-slate-50 file:text-slate-700 hover:file:bg-slate-100 transition-all cursor-pointer border border-slate-200 rounded-xl" />
+            </div>
+          </div>
+        </section>
+        }
+
+        <!-- SECTION 6: Review -->
+        @if (currentStep === 6) {
+        <section class="form-step space-y-6 animate-fadeIn">
+          <div class="bg-slate-50/80 rounded-2xl p-6 sm:p-8 space-y-8 border border-slate-100">
+
+            <!-- Review: Account -->
+            <div>
+              <h3 class="text-lg font-bold text-slate-900 mb-4 text-right flex items-center gap-2">
+                <span class="w-1.5 h-6 bg-emerald-600 rounded-full"></span>
+                معلومات الحساب
+              </h3>
+              <div
+                class="bg-white rounded-xl p-6 shadow-sm border border-slate-100 grid md:grid-cols-2 gap-6 text-right">
+                <div>
+                  <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">اسم المستخدم</span>
+                  <p class="text-base font-medium text-slate-900 mt-1">{{ registerForm.get('User_Name')?.value }}</p>
+                </div>
+                <div>
+                  <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">البريد الإلكتروني</span>
+                  <p class="text-base font-medium text-slate-900 mt-1">{{ registerForm.get('email')?.value }}</p>
+                </div>
+                <div>
+                  <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">رقم الهاتف</span>
+                  <p class="text-base font-medium text-slate-900 mt-1">{{ registerForm.get('Phone_Number')?.value }}</p>
                 </div>
               </div>
             </div>
-            <div class="pt-6 border-t border-slate-100">
-              <p class="text-xs text-slate-400 text-center sm:text-right mb-4">
-                بإنشائك حسابًا، فأنت توافق على الشروط والأحكام الخاصة بمنصة الأعمال.
-              </p>
+
+            <!-- Review: Personal -->
+            <div>
+              <h3 class="text-lg font-bold text-slate-900 mb-4 text-right flex items-center gap-2">
+                <span class="w-1.5 h-6 bg-purple-600 rounded-full"></span>
+                البيانات الشخصية
+              </h3>
+              <div
+                class="bg-white rounded-xl p-6 shadow-sm border border-slate-100 grid md:grid-cols-2 gap-6 text-right">
+                <div>
+                  <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">الاسم الكامل</span>
+                  <p class="text-base font-medium text-slate-900 mt-1">{{ registerForm.get('First_Name')?.value }} {{
+                    registerForm.get('Last_Name')?.value }}</p>
+                </div>
+              </div>
             </div>
-          </section>
+
+            <!-- Review: Business -->
+            <div>
+              <h3 class="text-lg font-bold text-slate-900 mb-4 text-right flex items-center gap-2">
+                <span class="w-1.5 h-6 bg-teal-600 rounded-full"></span>
+                بيانات المنشأة
+              </h3>
+              <div
+                class="bg-white rounded-xl p-6 shadow-sm border border-slate-100 grid md:grid-cols-2 gap-6 text-right">
+                <div>
+                  <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">اسم المنشأة</span>
+                  <p class="text-base font-medium text-slate-900 mt-1">{{ registerForm.get('CompaneyName')?.value }}</p>
+                </div>
+                <div>
+                  <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">نوع النشاط</span>
+                  <p class="text-base font-medium text-slate-900 mt-1">{{
+                    getCategoryName(registerForm.get('CategoryId')?.value) }}</p>
+                </div>
+                <div class="md:col-span-2">
+                  <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">الوصف</span>
+                  <p class="text-base font-medium text-slate-900 mt-1 truncate">{{
+                    registerForm.get('Descreption')?.value }}</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Review: Address -->
+            <div>
+              <h3 class="text-lg font-bold text-slate-900 mb-4 text-right flex items-center gap-2">
+                <span class="w-1.5 h-6 bg-green-600 rounded-full"></span>
+                بيانات العنوان
+              </h3>
+              <div
+                class="bg-white rounded-xl p-6 shadow-sm border border-slate-100 grid md:grid-cols-2 gap-6 text-right">
+                <div>
+                  <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">المدينة</span>
+                  <p class="text-base font-medium text-slate-900 mt-1">{{ registerForm.get('City')?.value }}</p>
+                </div>
+                <div>
+                  <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">الشارع</span>
+                  <p class="text-base font-medium text-slate-900 mt-1">{{ registerForm.get('Street')?.value }}</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="pt-6 border-t border-slate-100">
+            <p class="text-xs text-slate-400 text-center sm:text-right mb-4">
+              بإنشائك حسابًا، فأنت توافق على الشروط والأحكام الخاصة بمنصة الأعمال.
+            </p>
+          </div>
+        </section>
         }
 
         <!-- Navigation Buttons -->
@@ -338,20 +435,19 @@
             → السابق
           </button>
           <div class="flex-1"></div>
-          
-          @if (currentStep < totalSteps) {
-            <button type="button" (click)="nextStep()"
-              class="inline-flex items-center justify-center px-10 py-3.5 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 text-white text-sm font-bold shadow-lg shadow-emerald-500/30 hover:shadow-emerald-500/50 hover:scale-[1.02] active:scale-[0.98] transition-all duration-200">
-              التالي ←
+
+          @if (currentStep < totalSteps) { <button type="button" (click)="nextStep()"
+            class="inline-flex items-center justify-center px-10 py-3.5 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 text-white text-sm font-bold shadow-lg shadow-emerald-500/30 hover:shadow-emerald-500/50 hover:scale-[1.02] active:scale-[0.98] transition-all duration-200">
+            التالي ←
             </button>
-          }
-          
-          @if (currentStep === totalSteps) {
-            <button type="submit"
-              class="inline-flex items-center justify-center px-12 py-3.5 rounded-xl bg-gradient-to-r from-green-700 to-emerald-700 text-white text-sm font-bold shadow-lg shadow-green-500/30 hover:shadow-green-500/50 hover:scale-[1.02] active:scale-[0.98] transition-all duration-200">
-              تأكيد التسجيل
+            }
+
+            @if (currentStep === totalSteps) {
+            <button type="submit" [disabled]="isSubmitting"
+              class="inline-flex items-center justify-center px-12 py-3.5 rounded-xl bg-gradient-to-r from-green-700 to-emerald-700 text-white text-sm font-bold shadow-lg shadow-green-500/30 hover:shadow-green-500/50 hover:scale-[1.02] active:scale-[0.98] transition-all duration-200 disabled:opacity-50">
+              @if(isSubmitting) { <span>جارٍ التسجيل...</span> } @else { <span>تأكيد التسجيل</span> }
             </button>
-          }
+            }
         </div>
       </form>
     </div>

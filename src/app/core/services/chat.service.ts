@@ -13,9 +13,10 @@ export class ChatService {
     private http = inject(HttpClient);
     private authService = inject(AuthService);
     private platformId = inject(PLATFORM_ID);
-    private readonly API_URL = 'https://lebetakv1.runasp.net/api';
-    private readonly HUB_URL = 'https://lebetakv1.runasp.net/chatHub';
-
+    // private readonly API_URL = 'https://lebetakv1.runasp.net/api';
+    // private readonly HUB_URL = 'https://lebetakv1.runasp.net/chatHub';
+    private readonly API_URL = 'http://localhost:5291/api';
+    private readonly HUB_URL = 'http://localhost:5291/chatHub';
 
     private hubConnection: signalR.HubConnection | null = null;
 
@@ -28,15 +29,15 @@ export class ChatService {
     newNotification = signal<any>(null);
 
     constructor() {
-        if (isPlatformBrowser(this.platformId)) {
-            this.authService.isAuthenticated$.subscribe(isAuth => {
-                if (isAuth) {
-                    this.initSignalR();
-                } else {
-                    this.stopSignalR();
-                }
-            });
-        }
+        // if (isPlatformBrowser(this.platformId)) {
+        this.authService.isAuthenticated$.subscribe(isAuth => {
+            if (isAuth) {
+                this.initSignalR();
+            } else {
+                this.stopSignalR();
+            }
+        });
+        // }
     }
 
     private initSignalR() {

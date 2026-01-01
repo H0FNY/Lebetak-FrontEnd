@@ -69,7 +69,7 @@ export class SpecialistService {
                 formData.append('Files', file);
             });
         }
-        return this.http.post(`${this.API_URL}/Company/add-project`, formData);
+        return this.http.post(`${this.API_URL}/Worker/add-project`, formData, { responseType: 'text' });
     }
 
 

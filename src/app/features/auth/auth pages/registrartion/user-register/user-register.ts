@@ -1,19 +1,32 @@
-import { Component, OnInit } from "@angular/core";
+import { Component, OnInit, inject } from "@angular/core";
 import { CommonModule } from "@angular/common";
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators, AbstractControl, ValidationErrors } from "@angular/forms";
+import { AuthService } from "../../../../../core/services/auth.service";
+import { ClientRegisterDTO } from "../../../../../core/models/auth.models";
+import { Router } from "@angular/router";
+
 @Component({
   selector: "app-user-register",
   standalone: true,
   imports: [CommonModule, ReactiveFormsModule],
   templateUrl: "./user-register.html",
-  styleUrls: ["./user-register.scss"], 
+  styleUrls: ["./user-register.scss"],
 })
 export class UserRegisterComponent implements OnInit {
   registerForm!: FormGroup;
   currentStep = 1;
-  totalSteps = 4;
+  totalSteps = 5;
   isSubmitted = false;
-  constructor(private fb: FormBuilder) {}
+
+  // File storage
+  profileImage: File | null = null;
+  ssnFront: File | null = null;
+  ssnBack: File | null = null;
+
+  private authService = inject(AuthService);
+  private router = inject(Router);
+
+  constructor(private fb: FormBuilder) { }
   ngOnInit(): void {
     this.initForm();
   }
@@ -21,32 +34,30 @@ export class UserRegisterComponent implements OnInit {
   initForm(): void {
     this.registerForm = this.fb.group(
       {
-
         // Step 1 Account Info
-       User_Name: ["", [
-  Validators.required, 
-  Validators.minLength(3), 
-  Validators.pattern(/^[a-zA-Z0-9_]+$/)   // this pattern so the user can write only letters, numbers, and underscore
-]],
+        User_Name: ["", [
+          Validators.required,
+          Validators.minLength(3),
+          Validators.pattern(/^[a-zA-Z0-9_]+$/)   // this pattern so the user can write only letters, numbers, and underscore
+        ]],
         email: ["", [Validators.required, Validators.email]],
-        password: ["", [Validators.required, Validators.minLength(6), 
-          Validators.pattern(/^[A-Z][a-z]{7,15}$/)]],
+        password: ["", [Validators.required, Validators.minLength(6)]],
         Confirm_Password: ["", Validators.required],
-        Phone_Number: ["", [Validators.required, Validators.pattern(/^[0-9]{11}$/)]], 
-        Role: ["Customer"],
+        Phone_Number: ["", [Validators.required, Validators.pattern(/^[0-9]{11}$/)]],
+        Role: ["Client"], // Default to Client as this is User Register
 
         // Step 2 Personal Info
-
         First_Name: ["", Validators.required],
         Last_Name: ["", Validators.required],
-        
-        // Step 3 Address Info
 
+        // Step 3 Address Info
         City: ["", Validators.required],
         Region: ["", Validators.required],
-        Street: ["" , Validators.required],
+        Street: ["", Validators.required],
         ApartmentNumber: [""],
         LocationURL: [""],
+        latitude: ["0"], // Default or fetch from map
+        longitude: ["0"], // Default or fetch from map
       },
       { validators: this.passwordMatchValidator }
     );
@@ -66,6 +77,16 @@ export class UserRegisterComponent implements OnInit {
   get f() {
     return this.registerForm.controls;
   }
+
+  onFileSelect(event: any, type: 'profile' | 'ssnFront' | 'ssnBack') {
+    if (event.target.files && event.target.files.length > 0) {
+      const file = event.target.files[0];
+      if (type === 'profile') this.profileImage = file;
+      if (type === 'ssnFront') this.ssnFront = file;
+      if (type === 'ssnBack') this.ssnBack = file;
+    }
+  }
+
   // navigation Logic for next step
   nextStep(): void {
     if (this.currentStep < this.totalSteps) {
@@ -105,7 +126,14 @@ export class UserRegisterComponent implements OnInit {
         fields = ["City", "Region"];
         break;
       case 4:
-        return true; // Review step, no validation needed usually
+        // Validate files are selected
+        if (!this.ssnFront || !this.ssnBack) {
+          alert('يرجى رفع صور البطاقة الشخصية (أمام وخلف).'); // Or use a proper toast
+          return false;
+        }
+        return true;
+      case 5:
+        return true;
     }
     // this  checks specifically the fields on the screen right now. If any are wrong, it lights them up and prevents the user from moving to the next step.
     let valid = true;
@@ -129,14 +157,38 @@ export class UserRegisterComponent implements OnInit {
     return valid;
   }
   onSubmit(): void {
+    console.log(this.registerForm.value);
     this.isSubmitted = true;
     if (this.registerForm.invalid) {
       this.registerForm.markAllAsTouched();
-      // If there is a global form error (like password mismatch) or hidden invalid fields
       return;
     }
-    console.log("Form Submitted", this.registerForm.value);
-    // TODO: Call your service here
-    // this.authService.register(this.registerForm.value).subscribe(...)
+
+    if (!this.ssnFront || !this.ssnBack) {
+      return; // Validation handled in step check, but safe guard
+    }
+
+    const formData = this.registerForm.value;
+    const clientData: ClientRegisterDTO = {
+      ...formData,
+      profileImage: this.profileImage,
+      SSN_FrontImageURL: this.ssnFront,
+      SSN_BackImageURL: this.ssnBack,
+      LocationURL: formData.LocationURL || '', // Default empty string if undefined,
+      Role: 'Client'
+    };
+
+    console.log("Submitting Client Registration", clientData);
+
+    this.authService.registerClient(clientData).subscribe({
+      next: (res) => {
+        console.log('Registration success', res);
+        this.router.navigate(['/login']);
+      },
+      error: (err) => {
+        console.error('Registration failed', err);
+        // Handle error display
+      }
+    });
   }
 }
