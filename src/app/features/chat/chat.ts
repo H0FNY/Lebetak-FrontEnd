@@ -55,7 +55,11 @@ export class ChatComponent implements OnInit {
         this.chatService.getChatList().subscribe({
             next: (list) => {
                 this.chatList.set(list);
-                // If no active chat but we have a list, maybe select first one optionally
+                // Check if there is an active route param to select
+                const chatId = Number(this.route.snapshot.paramMap.get('id'));
+                if (chatId) {
+                    this.selectChatById(chatId);
+                }
             },
             error: (err) => console.error('Error loading chats:', err)
         });
@@ -76,8 +80,14 @@ export class ChatComponent implements OnInit {
         const content = this.newMessage().trim();
         const chatId = this.chatService.activeChatId();
         if (content && chatId) {
-            this.chatService.sendMessage(chatId, content);
-            this.newMessage.set('');
+            this.chatService.sendMessage(chatId, content).subscribe({
+                next: () => {
+                    this.newMessage.set('');
+                },
+                error: (err) => {
+                    console.error('Failed to send message:', err);
+                }
+            });
         }
     }
 

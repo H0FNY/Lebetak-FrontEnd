@@ -14,6 +14,7 @@ import { CommonModule } from '@angular/common';
 })
 export class Navbar {
   authService = inject(AuthService);
+  router = inject(Router);
   currentUser = this.authService.currentUser;
 
   logout() {

@@ -68,6 +68,15 @@ export class PostDetailsComponent implements OnInit {
         price: new FormControl<number | null>(null, [Validators.required, Validators.min(1)]),
     });
 
+    // Review Signals
+    showReviewForm = signal<boolean>(false);
+    reviewForm = new FormGroup({
+        rating: new FormControl<number>(5, [Validators.required, Validators.min(1), Validators.max(5)]),
+        text: new FormControl<string>('', [Validators.required, Validators.minLength(5)])
+    });
+
+    proposalReview = signal<any>(null);
+
     ngOnInit() {
         const user = this.authService.currentUserValue;
         if (user) {
@@ -134,10 +143,26 @@ export class PostDetailsComponent implements OnInit {
         this.specialistService.getProposalsForPost(postId).subscribe({
             next: (data) => {
                 this.proposals.set(data);
-                this.hasAcceptedProposal.set(data.some(p => p.statusName === 'Choosed'));
+                const accepted = data.find(p => p.statusName === 'Choosed');
+                this.hasAcceptedProposal.set(!!accepted);
+
+                if (accepted) {
+                    this.fetchProposalReview(accepted.id);
+                }
             },
             error: (err) => {
                 console.error('Error fetching proposals:', err);
+            }
+        });
+    }
+
+    fetchProposalReview(proposalId: number) {
+        this.specialistService.getProposalReview(proposalId).subscribe({
+            next: (review) => {
+                this.proposalReview.set(review);
+            },
+            error: (err) => {
+                console.error('Error fetching review:', err);
             }
         });
     }
@@ -162,8 +187,6 @@ export class PostDetailsComponent implements OnInit {
     }
 
     submitProposal() {
-
-
         if (this.proposalForm.valid && this.post()) {
             const user = this.authService.currentUserValue;
             if (!user) {
@@ -195,6 +218,57 @@ export class PostDetailsComponent implements OnInit {
                 }
             });
 
+        }
+    }
+
+    finishPost() {
+        const post = this.post();
+        if (!post) return;
+
+        if (confirm('هل أنت متأكد من إنهاء هذا الإعلان؟')) {
+            this.clientService.finishPost(post.id).subscribe({
+                next: (response) => {
+                    this.showAlert('تم إنهاء الإعلان بنجاح', 'success');
+                    // Refresh post data
+                    this.loadPost(post.id);
+                },
+                error: (err) => {
+                    console.error(err);
+                    this.showAlert('خطأ في إنهاء الإعلان. تأكد من وجود اتفاق مقبول.', 'error');
+                }
+            });
+        }
+    }
+
+    submitReview() {
+        if (this.reviewForm.valid) {
+            const acceptedProposal = this.proposals().find(p => p.statusName === 'Choosed');
+            if (!acceptedProposal) {
+                this.showAlert('لا يوجد اتفاق مقبول لتقييمه', 'error');
+                return;
+            }
+
+            const rating = {
+                value: this.reviewForm.get('rating')?.value || 5,
+                text: this.reviewForm.get('text')?.value || '',
+                proposalId: acceptedProposal.id
+            };
+
+            this.clientService.makeReview(rating).subscribe({
+                next: (response) => {
+                    this.showAlert('تم إرسال التقييم بنجاح', 'success');
+                    this.showReviewForm.set(false);
+                    this.reviewForm.reset();
+                    // Refresh to show the new review immediately
+                    if (acceptedProposal) {
+                        this.fetchProposalReview(acceptedProposal.id);
+                    }
+                },
+                error: (err) => {
+                    console.error(err);
+                    this.showAlert(err.error || 'حدث خطأ أثناء إرسال التقييم', 'error');
+                }
+            });
         }
     }
 

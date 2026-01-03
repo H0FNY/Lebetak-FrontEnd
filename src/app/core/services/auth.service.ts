@@ -9,8 +9,8 @@ import { isPlatformBrowser } from '@angular/common';
   providedIn: 'root',
 })
 export class AuthService {
-  // private readonly API_URL = 'https://lebetakv1.runasp.net/api/Account';
-  private readonly API_URL = 'http://localhost:5291/api/Account';
+  private readonly API_URL = 'https://lebetakv1.runasp.net/api/Account';
+
 
   private platformId = inject(PLATFORM_ID);
   private http = inject(HttpClient);

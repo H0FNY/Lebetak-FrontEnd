@@ -1,7 +1,7 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
 import { Observable } from 'rxjs';
-import { Category, MyPostCard, PostCard, PostView, Urgency } from '../models/client.models';
+import { Category, MyPostCard, PostCard, PostView, Rating, Urgency } from '../models/client.models';
 import { ServiceQuestion, ServiceAddDTO, ServiceListItem, ServiceProfile } from '../models/service.models';
 
 @Injectable({
@@ -69,5 +69,16 @@ export class ClientService {
 
     getServiceById(id: number): Observable<ServiceProfile> {
         return this.http.get<ServiceProfile>(`${this.API_URL}/Service/getById/${id}`);
+    }
+
+    finishPost(postId: number): Observable<string> {
+        return this.http.post(`${this.API_URL}/Client/finishPost/${postId}`, {}, { responseType: 'text' });
+    }
+
+    makeReview(rating: Rating): Observable<string> {
+        return this.http.post(`${this.API_URL}/Client/makeReview/${rating.proposalId}`, {
+            value: rating.value,
+            text: rating.text
+        }, { responseType: 'text' });
     }
 }

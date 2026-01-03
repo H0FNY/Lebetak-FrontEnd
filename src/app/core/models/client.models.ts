@@ -68,3 +68,9 @@ export interface PostView {
     clientPicUrl: string;
     images?: string[];
 }
+
+export interface Rating {
+    value: number;
+    text: string;
+    proposalId: number;
+}

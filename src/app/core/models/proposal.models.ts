@@ -17,3 +17,8 @@ export interface ProposalViewDTO {
     postId: number;
     images: string[];
 }
+
+export interface ProposalReviewDTO {
+    ratingValue: number;
+    reviewText: string;
+}

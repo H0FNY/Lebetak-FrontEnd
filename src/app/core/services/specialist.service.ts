@@ -39,6 +39,10 @@ export class SpecialistService {
         return this.http.get<ProposalViewDTO[]>(`${this.API_URL}/Proposal/getMyProposal`);
     }
 
+    getProposalReview(proposalId: number): Observable<any> {
+        return this.http.get<any>(`${this.API_URL}/Proposal/review/${proposalId}`);
+    }
+
     addProposal(proposal: ProposalAddDTO): Observable<any> {
         const formData = new FormData();
         formData.append('Description', proposal.Description);

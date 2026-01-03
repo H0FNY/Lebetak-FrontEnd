@@ -143,12 +143,16 @@
         </div>
         } @else {
         <div class="flex items-center gap-3">
+          @if (!router.url.includes('/login')) {
           <a routerLink="/login"
             class="text-white hover:text-blue-100 px-5 py-2.5 text-sm font-black transition-all">تسجيل الدخول</a>
+          }
+          @if (!router.url.includes('/register')) {
           <a routerLink="/register-landing"
             class="bg-white text-blue-700 hover:bg-blue-50 px-6 py-2.5 rounded-xl text-sm font-black shadow-lg shadow-black/10 hover:shadow-white/20 transition-all hover:-translate-y-0.5">
             ابدأ الآن
           </a>
+          }
         </div>
         }
       </div>
