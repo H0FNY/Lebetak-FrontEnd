@@ -18,10 +18,23 @@
 
         <!-- List -->
         <div class="flex-1 overflow-y-auto">
+            @if (isLoading()) {
+            <div class="p-8 text-center">
+                <div class="inline-block animate-spin">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-blue-600" fill="none" viewBox="0 0 24 24"
+                        stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+                    </svg>
+                </div>
+                <p class="text-gray-400 text-sm mt-4">جاري التحميل...</p>
+            </div>
+            } @else {
             @for (chat of chatList(); track chat.id) {
             <div (click)="selectChatById(chat.id)" [class.bg-blue-50]="chatService.activeChatId() === chat.id"
                 [class.border-r-4]="chatService.activeChatId() === chat.id"
-                class="p-4 border-b border-gray-50 cursor-pointer hover:bg-gray-50 transition-all border-blue-600">
+                [class.border-r-blue-600]="chatService.activeChatId() === chat.id"
+                class="p-4 border-b border-gray-50 cursor-pointer hover:bg-gray-50 transition-all">
                 <div class="flex gap-4">
                     <div class="relative">
                         <img [src]="chat.otherUserPicUrl || 'assets/images/user-placeholder.png'"
@@ -41,6 +54,7 @@
             <div class="p-8 text-center">
                 <p class="text-gray-400 text-sm">لا توجد محادثات نشطة</p>
             </div>
+            }
             }
         </div>
     </div>
@@ -101,13 +115,22 @@
                         </svg>
                     </button>
                 </div>
-                <button (click)="sendMessage()"
+                <button (click)="sendMessage()" [disabled]="isSending()"
+                    [class.opacity-50]="isSending()" [class.cursor-not-allowed]="isSending()"
                     class="w-14 h-14 bg-blue-600 hover:bg-blue-700 text-white rounded-2xl flex items-center justify-center shadow-lg shadow-blue-600/30 transition-all transform active:scale-95">
+                    @if (isSending()) {
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 animate-spin" fill="none" viewBox="0 0 24 24"
+                        stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+                    </svg>
+                    } @else {
                     <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 transform rotate-180" fill="none"
                         viewBox="0 0 24 24" stroke="currentColor">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                             d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" />
                     </svg>
+                    }
                 </button>
             </div>
         </div>

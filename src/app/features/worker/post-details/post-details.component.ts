@@ -272,15 +272,13 @@ export class PostDetailsComponent implements OnInit {
         }
     }
 
-    openChat(workerId: string) {
-        this.chatService.getOrCreateChat(workerId).subscribe({
-            next: (chatId) => {
-                this.router.navigate(['/chats', chatId]);
-            },
-            error: (err) => {
-                console.error('Error opening chat:', err);
-                this.showAlert('فشل في بدء المحادثة', 'error');
-            }
-        });
+    async openChat(workerId: string) {
+        try {
+            const chatId = await this.chatService.getOrCreateChat(workerId);
+            this.router.navigate(['/chats', chatId]);
+        } catch (err) {
+            console.error('Error opening chat:', err);
+            this.showAlert('فشل في بدء المحادثة', 'error');
+        }
     }
 }
