@@ -19,6 +19,7 @@ export class OwnerRegisterComponent implements OnInit {
   currentStep = 1;
   totalSteps = 6; // Account, Personal, Business, Address, Files, Review
   isSubmitting = false;
+  isLocating = false;
 
   // File storage
   profileImage: File | null = null;
@@ -123,6 +124,48 @@ export class OwnerRegisterComponent implements OnInit {
     }
   }
 
+  getLocation() {
+    if (this.isLocating) return;
+    this.isLocating = true;
+
+    if (navigator.geolocation) {
+      navigator.geolocation.getCurrentPosition(
+        (position) => {
+          const lat = position.coords.latitude;
+          const lng = position.coords.longitude;
+          const mapUrl = `https://www.google.com/maps?q=${lat},${lng}`;
+
+          this.registerForm.patchValue({
+            latitude: lat.toString(),
+            longitude: lng.toString(),
+            LocationURL: mapUrl
+          });
+          this.isLocating = false;
+        },
+        (error) => {
+          console.error('Error getting location', error);
+          this.isLocating = false;
+          let msg = 'Failed to get location';
+          switch (error.code) {
+            case error.PERMISSION_DENIED:
+              msg = 'User denied the request for Geolocation.';
+              break;
+            case error.POSITION_UNAVAILABLE:
+              msg = 'Location information is unavailable.';
+              break;
+            case error.TIMEOUT:
+              msg = 'The request to get user location timed out.';
+              break;
+          }
+          alert(msg);
+        }
+      );
+    } else {
+      alert('Geolocation is not supported by this browser.');
+      this.isLocating = false;
+    }
+  }
+
   nextStep(): void {
     if (this.currentStep < this.totalSteps) {
       if (this.validateCurrentStep()) {
@@ -215,6 +258,7 @@ export class OwnerRegisterComponent implements OnInit {
       error: (err) => {
         console.error('Owner registration failed', err);
         this.isSubmitting = false;
+        alert('Owner registration failed. Please try again.');
       }
     });
   }

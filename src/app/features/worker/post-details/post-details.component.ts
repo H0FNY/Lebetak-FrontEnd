@@ -9,15 +9,18 @@ import { PostView } from '../../../core/models/client.models';
 import { SpecialistService } from '../../../core/services/specialist.service';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ProposalAddDTO, ProposalViewDTO } from '../../../core/models/proposal.models';
+import { ConfirmDialogModule } from 'primeng/confirmdialog';
+import { ConfirmationService } from 'primeng/api';
 
 
 
 @Component({
     selector: 'app-post-details',
     standalone: true,
-    imports: [CommonModule, RouterLink, ReactiveFormsModule],
+    imports: [CommonModule, RouterLink, ReactiveFormsModule, ConfirmDialogModule],
     templateUrl: './post-details.component.html',
-    styleUrls: ['./post-details.component.css']
+    styleUrls: ['./post-details.component.css'],
+    providers: [ConfirmationService]
 })
 export class PostDetailsComponent implements OnInit {
     private route = inject(ActivatedRoute);
@@ -27,6 +30,7 @@ export class PostDetailsComponent implements OnInit {
     private specialistService = inject(SpecialistService);
     private chatService = inject(ChatService);
     private router = inject(Router);
+    private confirmationService = inject(ConfirmationService);
 
     post = signal<PostView | null>(null);
     isLoading = signal<boolean>(true);
@@ -169,28 +173,36 @@ export class PostDetailsComponent implements OnInit {
 
 
     acceptProposal(proposalId: number) {
-        if (confirm('هل أنت متأكد من قبول هذا العرض؟')) {
-            this.specialistService.acceptProposal(proposalId).subscribe({
-                next: (response) => {
-                    this.showAlert(response || 'تم قبول العرض بنجاح', 'success');
-                    if (this.post()) {
-                        this.fetchProposals(this.post()!.id);
+        this.confirmationService.confirm({
+            message: 'هل أنت متأكد من قبول هذا العرض؟ سيتم بدء المشروع فوراً.',
+            header: 'تأكيد قبول العرض',
+            icon: 'pi pi-exclamation-triangle',
+            acceptLabel: 'نعم، قبول',
+            rejectLabel: 'إلغاء',
+            acceptButtonStyleClass: 'p-button-success',
+            rejectButtonStyleClass: 'p-button-text',
+            accept: () => {
+                this.specialistService.acceptProposal(proposalId).subscribe({
+                    next: (response) => {
+                        this.showAlert(response || 'تم قبول العرض بنجاح', 'success');
+                        if (this.post()) {
+                            this.fetchProposals(this.post()!.id);
+                        }
+                    },
+                    error: (err) => {
+                        console.error(err);
+                        this.showAlert(err.error || 'حدث خطأ أثناء قبول العرض', 'error');
                     }
-                },
-                error: (err) => {
-                    console.error(err);
-                    this.showAlert(err.error || 'حدث خطأ أثناء قبول العرض', 'error');
-                }
-            });
-
-        }
+                });
+            }
+        });
     }
 
     submitProposal() {
         if (this.proposalForm.valid && this.post()) {
             const user = this.authService.currentUserValue;
             if (!user) {
-                alert('يجب تسجيل الدخول أولاً');
+                this.showAlert('يجب تسجيل الدخول أولاً', 'error');
                 return;
             }
 

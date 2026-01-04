@@ -20,6 +20,7 @@ export class WorkerRegisterComponent implements OnInit {
   totalSteps = 5; // Account, Personal, Professional, Address, Review
   isSubmitting = false;
   submitted = false;
+  isLocating = false;
 
   // ... (rest of properties)
 
@@ -131,6 +132,48 @@ export class WorkerRegisterComponent implements OnInit {
       this.backIdFile = file;
     }
   }
+
+  getLocation() {
+    if (this.isLocating) return;
+    this.isLocating = true;
+
+    if (navigator.geolocation) {
+      navigator.geolocation.getCurrentPosition(
+        (position) => {
+          const lat = position.coords.latitude;
+          const lng = position.coords.longitude;
+          const mapUrl = `https://www.google.com/maps?q=${lat},${lng}`;
+
+          this.registerForm.patchValue({
+            latitude: lat.toString(),
+            longitude: lng.toString(),
+            LocationURL: mapUrl
+          });
+          this.isLocating = false;
+        },
+        (error) => {
+          console.error('Error getting location', error);
+          this.isLocating = false;
+          let msg = 'Failed to get location';
+          switch (error.code) {
+            case error.PERMISSION_DENIED:
+              msg = 'User denied the request for Geolocation.';
+              break;
+            case error.POSITION_UNAVAILABLE:
+              msg = 'Location information is unavailable.';
+              break;
+            case error.TIMEOUT:
+              msg = 'The request to get user location timed out.';
+              break;
+          }
+          alert(msg);
+        }
+      );
+    } else {
+      alert('Geolocation is not supported by this browser.');
+      this.isLocating = false;
+    }
+  }
   nextStep() {
     this.submitted = true;
 
@@ -198,6 +241,7 @@ export class WorkerRegisterComponent implements OnInit {
       return;
     }
 
+    this.isSubmitting = true;
     const formValue = this.registerForm.value;
     const skills = this.workerSkills.value.filter((s: string) => s && s.trim().length > 0);
 
@@ -215,12 +259,14 @@ export class WorkerRegisterComponent implements OnInit {
 
     this.authService.registerWorker(workerData).subscribe({
       next: (res) => {
+        this.isSubmitting = false;
         console.log('Worker registration success', res);
         this.router.navigate(['/login']);
       },
       error: (err) => {
+        this.isSubmitting = false;
         console.error('Worker registration failed', err);
-        // Handle error ui
+        alert('Worker registration failed. Please try again.');
       }
     });
   }

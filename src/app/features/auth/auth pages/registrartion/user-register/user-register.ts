@@ -17,6 +17,8 @@ export class UserRegisterComponent implements OnInit {
   currentStep = 1;
   totalSteps = 5;
   isSubmitted = false;
+  isSubmitting = false;
+  isLocating = false;
 
   // File storage
   profileImage: File | null = null;
@@ -84,6 +86,50 @@ export class UserRegisterComponent implements OnInit {
       if (type === 'profile') this.profileImage = file;
       if (type === 'ssnFront') this.ssnFront = file;
       if (type === 'ssnBack') this.ssnBack = file;
+    }
+  }
+
+  getLocation() {
+    if (this.isLocating) return;
+    this.isLocating = true;
+
+    if (navigator.geolocation) {
+      navigator.geolocation.getCurrentPosition(
+        (position) => {
+          const lat = position.coords.latitude;
+          const lng = position.coords.longitude;
+          const mapUrl = `https://www.google.com/maps?q=${lat},${lng}`;
+
+          this.registerForm.patchValue({
+            latitude: lat.toString(),
+            longitude: lng.toString(),
+            LocationURL: mapUrl
+          });
+          this.isLocating = false;
+          // Optional: Show success message via alert or toast
+          // alert('Location retrieved successfully');
+        },
+        (error) => {
+          console.error('Error getting location', error);
+          this.isLocating = false;
+          let msg = 'Failed to get location';
+          switch (error.code) {
+            case error.PERMISSION_DENIED:
+              msg = 'User denied the request for Geolocation.';
+              break;
+            case error.POSITION_UNAVAILABLE:
+              msg = 'Location information is unavailable.';
+              break;
+            case error.TIMEOUT:
+              msg = 'The request to get user location timed out.';
+              break;
+          }
+          alert(msg);
+        }
+      );
+    } else {
+      alert('Geolocation is not supported by this browser.');
+      this.isLocating = false;
     }
   }
 
