@@ -77,7 +77,9 @@ export class Login implements OnInit {
           this.isSubmitting = false;
 
           // Navigate based on role
-          if (response.role === 'Owner') {
+          if (response.role === 'Admin') {
+            this.router.navigate(['/admin']);
+          } else if (response.role === 'Owner') {
             this.router.navigate(['/my-services']);
           } else {
             this.router.navigate(['/']);

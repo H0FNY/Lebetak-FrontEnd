@@ -3,6 +3,7 @@ import { authGuard } from './core/guards/auth-guard';
 
 export const routes: Routes = [
   { path: '', redirectTo: 'home', pathMatch: 'full' },
+  { path: 'admin', canActivate: [authGuard], loadChildren: () => import('./features/admin/admin.routes').then(m => m.ADMIN_ROUTES) },
 
   { path: 'login', title: 'تسجيل دخول', loadComponent: () => import('./features/auth/auth pages/login/login').then(c => c.Login) },
   {

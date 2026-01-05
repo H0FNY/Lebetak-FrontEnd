@@ -22,4 +22,8 @@ export class App {
     this.chatService.newNotification.set(null);
     this.router.navigate(['/chats', chatId]);
   }
+
+  get isAdminRoute(): boolean {
+    return this.router.url.startsWith('/admin');
+  }
 }

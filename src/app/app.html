@@ -1,4 +1,6 @@
+@if (!isAdminRoute) {
 <app-navbar></app-navbar>
+}
 
 <!-- Real-time Chat Notification Toast -->
 @if (chatService.newNotification(); as note) {
@@ -21,4 +23,7 @@
 }
 
 <router-outlet></router-outlet>
+
+@if (!isAdminRoute) {
 <app-footer></app-footer>
+}
