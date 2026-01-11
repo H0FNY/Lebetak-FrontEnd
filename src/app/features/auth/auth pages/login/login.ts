@@ -92,10 +92,12 @@ export class Login implements OnInit {
           // Handle different error scenarios
           if (error.status === 401) {
             this.errorMessage = 'البريد الإلكتروني أو كلمة المرور غير صحيحة';
+          } else if (error.status === 404) {
+            this.errorMessage = typeof error.error === 'string' ? error.error : (error.error?.message || 'البريد الإلكتروني غير موجود أو غير مؤكد');
           } else if (error.status === 0) {
             this.errorMessage = 'فشل الاتصال بالخادم. تأكد من اتصالك بالإنترنت';
           } else {
-            this.errorMessage = error.error?.message || 'حدث خطأ أثناء تسجيل الدخول. حاول مرة أخرى';
+            this.errorMessage = error.error?.message || error.error || 'حدث خطأ أثناء تسجيل الدخول. حاول مرة أخرى';
           }
 
           this.cd.detectChanges();

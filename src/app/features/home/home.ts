@@ -41,6 +41,37 @@ export class HomeComponent implements OnInit {
   currentMessage = signal<string>('');
   isChatLoading = signal<boolean>(false);
 
+  reviews = signal([
+    {
+      id: 1,
+      userName: 'أحمد محمد',
+      rating: 5,
+      comment: 'خدمة ممتازة وفنيين على أعلى مستوى من الاحترافية. أنصح بشدة بالتعامل معهم.',
+      image: 'assets/images/reviews/ahmed.png'
+    },
+    {
+      id: 2,
+      userName: 'سارة محمود',
+      rating: 4,
+      comment: 'تجربة جيدة جداً، سرعة في الاستجابة ودقة في المواعيد. شكراً لكم.',
+      image: 'assets/images/reviews/sara.png'
+    },
+    {
+      id: 3,
+      userName: 'خالد علي',
+      rating: 5,
+      comment: 'أفضل تطبيق لتقديم الخدمات المنزلية في مصر. وفر علي الكثير من الوقت والجهد.',
+      image: 'assets/images/reviews/khaled.png'
+    },
+    {
+      id: 4,
+      userName: 'منى إبراهيم',
+      rating: 5,
+      comment: 'الفني كان محترفاً جداً وقام بإصلاح العطل في وقت قياسي. شكراً لبيتك.',
+      image: 'assets/images/reviews/mona.png'
+    }
+  ]);
+
   toggleChat() {
     this.isChatOpen.update(v => !v);
   }

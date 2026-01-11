@@ -81,8 +81,7 @@ export class AuthService {
         this.currentUserSubject.next(user);
       }),
       catchError(error => {
-
-        return throwError(() => new Error(error.error?.message || 'فشل تسجيل الدخول'));
+        return throwError(() => error);
       })
     ) as Observable<UserInfo>;
   }

@@ -12,6 +12,7 @@ export const ADMIN_ROUTES: Routes = [
         children: [
             { path: '', redirectTo: 'users', pathMatch: 'full' },
             { path: 'users', component: UsersComponent, title: 'المستخدمين' },
+            { path: 'users/:id', loadComponent: () => import('./users/user-profile.component').then(m => m.UserProfileComponent), title: 'ملف المستخدم' },
             { path: 'posts', component: PostsComponent, title: 'الإعلانات' },
             { path: 'proposals', component: ProposalsComponent, title: 'العروض' },
             { path: 'services', component: ServicesComponent, title: 'الخدمات' }

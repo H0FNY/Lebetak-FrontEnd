@@ -48,6 +48,7 @@ import { AdminService, AdminProposal } from '../services/admin.service';
                 <th class="px-6 py-4 text-sm font-semibold text-gray-600">العميل</th>
                 <th class="px-6 py-4 text-sm font-semibold text-gray-600">تاريخ الإنشاء</th>
                 <th class="px-6 py-4 text-sm font-semibold text-gray-600">الحالة</th>
+                <th class="px-6 py-4 text-sm font-semibold text-gray-600 text-center">الإجراءات</th>
               </tr>
             </thead>
             <tbody class="divide-y divide-gray-100">
@@ -61,10 +62,21 @@ import { AdminService, AdminProposal } from '../services/admin.service';
                       {{ proposal.status }}
                     </span>
                   </td>
+                  <td class="px-6 py-4 text-center">
+                    <button 
+                      (click)="deleteProposal(proposal.id)"
+                      class="p-2 text-red-600 hover:bg-red-50 rounded-lg transition-colors inline-flex items-center justify-center"
+                      title="حذف العرض"
+                    >
+                      <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                      </svg>
+                    </button>
+                  </td>
                 </tr>
               } @empty {
                 <tr>
-                  <td colspan="4" class="px-6 py-10 text-center text-gray-500 italic">
+                  <td colspan="5" class="px-6 py-10 text-center text-gray-500 italic">
                     لا يوجد عروض تطابق البحث
                   </td>
                 </tr>
@@ -108,12 +120,31 @@ export class ProposalsComponent implements OnInit {
   });
 
   ngOnInit() {
+    this.loadProposals();
+  }
+
+  loadProposals() {
     this.adminService.getAllProposals().subscribe({
       next: (data) => {
         this.proposals.set(data);
       },
       error: (err) => console.error('Error fetching proposals', err)
     });
+  }
+
+  deleteProposal(id: number) {
+    if (confirm('هل أنت متأكد من حذف هذا العرض؟')) {
+      this.adminService.deleteProposal(id).subscribe({
+        next: () => {
+          this.proposals.update(proposals => proposals.filter(p => p.id !== id));
+          alert('تم حذف العرض بنجاح');
+        },
+        error: (err) => {
+          console.error('Error deleting proposal', err);
+          alert('فشل حذف العرض. يرجى المحاولة مرة أخرى.');
+        }
+      });
+    }
   }
 
   getStatusBadgeClass(status: string): string {

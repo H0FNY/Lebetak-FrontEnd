@@ -51,6 +51,12 @@
             الشركات
           </a>
         </li>
+        <li>
+          <a routerLink="/about" routerLinkActive="bg-white/15 text-white border-white/10 shadow-sm"
+            class="px-5 py-2.5 rounded-xl text-blue-50 hover:bg-white/10 transition-all duration-300 text-sm font-bold flex items-center gap-2 group">
+            من نحن
+          </a>
+        </li>
         @if ((currentUser | async)?.role === 'Client') {
         <li>
           <a routerLink="/my-posts" routerLinkActive="bg-white/15 text-white border-white/10 shadow-sm"
@@ -69,13 +75,19 @@
 
         <!-- Worker Content -->
         @if ((currentUser | async)?.role === 'Worker') {
-
+        <li>
+          <a routerLink="/ads" routerLinkActive="bg-white/15 text-white border-white/10 shadow-sm"
+            class="px-5 py-2.5 rounded-xl text-blue-50 hover:bg-white/10 transition-all duration-300 text-sm font-bold flex items-center gap-2 group">
+            الاعلانات
+          </a>
+        </li>
         <li>
           <a routerLink="/my-proposals" routerLinkActive="bg-white/15 text-white border-white/10 shadow-sm"
             class="px-5 py-2.5 rounded-xl text-blue-50 hover:bg-white/10 transition-all duration-300 text-sm font-bold flex items-center gap-2 group">
             عروضي
           </a>
         </li>
+
         }
 
         <!-- Owner Content -->

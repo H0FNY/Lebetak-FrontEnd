@@ -118,6 +118,11 @@ export const routes: Routes = [
     path: 'home',
     title: 'الرئيسية',
     loadComponent: () => import('./features/home/home').then(c => c.HomeComponent)
+  },
+  {
+    path: 'about',
+    title: 'من نحن - لبيتك',
+    loadComponent: () => import('./features/about/about').then(c => c.AboutComponent)
   }
 ];
 

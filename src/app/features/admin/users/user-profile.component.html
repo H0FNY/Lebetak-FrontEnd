@@ -1,0 +1,186 @@
+<div class="min-h-screen bg-gray-50/50 p-6 lg:p-10" dir="rtl">
+    <div class="max-w-6xl mx-auto">
+        <!-- Back Button & Header -->
+        <div class="flex items-center justify-between mb-10">
+            <button routerLink="/admin/users"
+                class="flex items-center gap-2 text-gray-600 hover:text-blue-600 font-bold transition-colors">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24"
+                    stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+                </svg>
+                العودة لقائمة المستخدمين
+            </button>
+            <h1 class="text-3xl font-black text-gray-900 font-primary">تفاصيل الملف الشخصي</h1>
+        </div>
+
+        @if (isLoading()) {
+        <div class="flex flex-col items-center justify-center py-20 animate-pulse">
+            <div class="w-20 h-20 border-4 border-blue-600 border-t-transparent rounded-full animate-spin mb-4"></div>
+            <p class="text-gray-500 font-bold">جاري تحميل بيانات المستخدم...</p>
+        </div>
+        } @else if (error()) {
+        <div class="bg-red-50 border border-red-200 text-red-700 p-8 rounded-3xl text-center shadow-sm">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-16 w-16 mx-auto mb-4 opacity-50" fill="none"
+                viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+            </svg>
+            <p class="text-xl font-bold mb-4">{{ error() }}</p>
+            <button (click)="ngOnInit()"
+                class="bg-red-600 text-white px-8 py-3 rounded-2xl font-bold hover:bg-red-700 transition-colors shadow-lg shadow-red-100">إعادة
+                المحاولة</button>
+        </div>
+        } @else if (user(); as u) {
+        <div class="grid lg:grid-cols-3 gap-8 items-start">
+
+            <!-- Sidebar: Basic Info Card -->
+            <div class="lg:col-span-1 space-y-8">
+                <div class="bg-white rounded-3xl p-8 shadow-xl shadow-gray-200/50 border border-white profile-card">
+                    <div class="flex flex-col items-center text-center">
+                        <div class="relative mb-6">
+                            <img [src]="u.profileImage || 'assets/images/user-placeholder.png'"
+                                class="w-32 h-32 rounded-3xl object-cover ring-4 ring-blue-50 shadow-2xl"
+                                [alt]="u.name">
+                            <div
+                                class="absolute -bottom-2 -right-2 bg-blue-600 text-white text-[10px] font-black px-4 py-1.5 rounded-full shadow-lg uppercase border-2 border-white">
+                                {{ u.role }}
+                            </div>
+                        </div>
+                        <h2 class="text-2xl font-black text-gray-900 mb-1">{{ u.name }}</h2>
+                        <p class="text-blue-600 font-bold mb-4 text-sm">{{ u.userName }}</p>
+
+                        <div class="w-full h-px bg-gray-100 my-6"></div>
+
+                        <div class="w-full space-y-4">
+                            <div class="flex items-center gap-4 text-right">
+                                <div
+                                    class="w-10 h-10 bg-blue-50 text-blue-600 rounded-xl flex items-center justify-center shrink-0">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none"
+                                        viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                            d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                                    </svg>
+                                </div>
+                                <div class="truncate">
+                                    <p class="text-xs text-gray-400 font-bold">البريد الإلكتروني</p>
+                                    <p class="text-gray-700 font-bold truncate">{{ u.email }}</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-4 text-right">
+                                <div
+                                    class="w-10 h-10 bg-blue-50 text-blue-600 rounded-xl flex items-center justify-center shrink-0">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none"
+                                        viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                            d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+                                    </svg>
+                                </div>
+                                <div>
+                                    <p class="text-xs text-gray-400 font-bold">رقم الهاتف</p>
+                                    <p class="text-gray-700 font-bold">{{ u.phone }}</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Location Card -->
+                <div class="bg-white rounded-3xl p-8 shadow-xl shadow-gray-200/50 border border-white profile-card">
+                    <h3 class="text-xl font-black text-gray-900 mb-6 flex items-center gap-3">
+                        <span
+                            class="w-8 h-8 bg-blue-600 text-white rounded-lg flex items-center justify-center shadow-lg shadow-blue-100">📍</span>
+                        العنوان والموقع
+                    </h3>
+                    <div class="grid gap-6">
+                        <div class="flex justify-between items-center group">
+                            <span class="text-gray-400 font-bold text-sm">المدينة</span>
+                            <span
+                                class="text-gray-900 font-bold bg-gray-50 px-4 py-1.5 rounded-xl group-hover:bg-blue-50 transition-colors">{{
+                                u.location.city }}</span>
+                        </div>
+                        <div class="flex justify-between items-center group">
+                            <span class="text-gray-400 font-bold text-sm">المنطقة</span>
+                            <span
+                                class="text-gray-900 font-bold bg-gray-50 px-4 py-1.5 rounded-xl group-hover:bg-blue-50 transition-colors">{{
+                                u.location.region }}</span>
+                        </div>
+                        <div class="flex justify-between items-center group">
+                            <span class="text-gray-400 font-bold text-sm">الشارع</span>
+                            <span
+                                class="text-gray-900 font-bold bg-gray-50 px-4 py-1.5 rounded-xl group-hover:bg-blue-50 transition-colors">{{
+                                u.location.street }}</span>
+                        </div>
+                        <div class="flex justify-between items-center group">
+                            <span class="text-gray-400 font-bold text-sm">رقم الشقة</span>
+                            <span
+                                class="text-gray-900 font-bold bg-gray-50 px-4 py-1.5 rounded-xl group-hover:bg-blue-50 transition-colors">{{
+                                u.location.apartmentNumber }}</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Main Content: Verification Documents -->
+            <div class="lg:col-span-2 space-y-8">
+                <div
+                    class="bg-white rounded-[2.5rem] p-10 shadow-xl shadow-gray-200/50 border border-white h-full profile-card">
+                    <h3 class="text-2xl font-black text-gray-900 mb-10 flex items-center gap-4">
+                        <span
+                            class="w-10 h-10 bg-[#166aab] text-white rounded-xl flex items-center justify-center shadow-xl shadow-blue-100">🪪</span>
+                        مستندات تحقيق الشخصية (SSN)
+                    </h3>
+
+                    <div class="grid md:grid-cols-2 gap-10">
+                        <!-- front SSN -->
+                        <div class="space-y-4">
+                            <p class="text-gray-500 font-black text-center text-sm">الوجه الأمامي للبطاقة</p>
+                            <div
+                                class="relative group cursor-zoom-in rounded-[2rem] overflow-hidden border-4 border-gray-50 shadow-lg hover:shadow-2xl transition-all duration-500">
+                                <img [src]="u.fssn || 'assets/images/user-placeholder.png'"
+                                    class="w-full h-64 object-cover transform group-hover:scale-110 transition-transform duration-700"
+                                    alt="SSN Front">
+                                <div
+                                    class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                                    <span
+                                        class="text-white font-bold bg-white/20 backdrop-blur-md px-6 py-2 rounded-full border border-white/30">عرض
+                                        الصورة بالكامل</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- back SSN -->
+                        <div class="space-y-4">
+                            <p class="text-gray-500 font-black text-center text-sm">الوجه الخلفي للبطاقة</p>
+                            <div
+                                class="relative group cursor-zoom-in rounded-[2rem] overflow-hidden border-4 border-gray-50 shadow-lg hover:shadow-2xl transition-all duration-500">
+                                <img [src]="u.bssn || 'assets/images/user-placeholder.png'"
+                                    class="w-full h-64 object-cover transform group-hover:scale-110 transition-transform duration-700"
+                                    alt="SSN Back">
+                                <div
+                                    class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                                    <span
+                                        class="text-white font-bold bg-white/20 backdrop-blur-md px-6 py-2 rounded-full border border-white/30">عرض
+                                        الصورة بالكامل</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Info Alert -->
+                    <div class="mt-12 p-6 bg-blue-50/50 rounded-2xl border border-blue-100 flex gap-4 items-start">
+                        <span class="text-2xl">💡</span>
+                        <div>
+                            <h4 class="text-blue-900 font-bold mb-1">معلومات أمان البيانات</h4>
+                            <p class="text-blue-700/80 text-sm leading-relaxed font-medium">
+                                يتم تخزين هذه المستندات بشكل مشفر وآمن. تطلع عليها الإدارة فقط لغرض توثيق الحسابات وضمان
+                                جودة الخدمة المقدمة على المنصة.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+        }
+    </div>
+</div>
