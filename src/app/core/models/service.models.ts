@@ -50,6 +50,8 @@ export interface ServiceProfile {
     companyId: number;
     companyName: string;
     companyPic: string;
+    phone: string;
+    email: string;
     images: string[];
     answers: QuestionAndAnswer[];
 }

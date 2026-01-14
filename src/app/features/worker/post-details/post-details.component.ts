@@ -102,15 +102,15 @@ export class PostDetailsComponent implements OnInit {
         });
     }
 
-    loadPost(id: number) {
-        this.isLoading.set(true);
+    loadPost(id: number, showLoading: boolean = true) {
+        if (showLoading) this.isLoading.set(true);
         this.clientService.getPostById(id).subscribe({
             next: (data) => {
                 this.post.set(data);
                 if (data.latitude && data.longitude) {
                     this.safeMapUrl.set(this.getMapUrl(data.latitude, data.longitude));
                 }
-                this.isLoading.set(false);
+                if (showLoading) this.isLoading.set(false);
                 this.fetchProposals(id);
             },
 
@@ -179,14 +179,14 @@ export class PostDetailsComponent implements OnInit {
             icon: 'pi pi-exclamation-triangle',
             acceptLabel: 'نعم، قبول',
             rejectLabel: 'إلغاء',
-            acceptButtonStyleClass: 'p-button-success',
-            rejectButtonStyleClass: 'p-button-text',
+            acceptButtonStyleClass: 'bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-6 rounded-xl border-none shadow-lg shadow-blue-600/20 transition-all ml-2',
+            rejectButtonStyleClass: 'bg-red-50 text-red-600 hover:bg-red-100 font-bold py-2 px-6 rounded-xl transition-all',
             accept: () => {
                 this.specialistService.acceptProposal(proposalId).subscribe({
                     next: (response) => {
                         this.showAlert(response || 'تم قبول العرض بنجاح', 'success');
                         if (this.post()) {
-                            this.fetchProposals(this.post()!.id);
+                            this.loadPost(this.post()!.id, false);
                         }
                     },
                     error: (err) => {
@@ -237,19 +237,27 @@ export class PostDetailsComponent implements OnInit {
         const post = this.post();
         if (!post) return;
 
-        if (confirm('هل أنت متأكد من إنهاء هذا الإعلان؟')) {
-            this.clientService.finishPost(post.id).subscribe({
-                next: (response) => {
-                    this.showAlert('تم إنهاء الإعلان بنجاح', 'success');
-                    // Refresh post data
-                    this.loadPost(post.id);
-                },
-                error: (err) => {
-                    console.error(err);
-                    this.showAlert('خطأ في إنهاء الإعلان. تأكد من وجود اتفاق مقبول.', 'error');
-                }
-            });
-        }
+        this.confirmationService.confirm({
+            message: 'هل أنت متأكد من إنهاء هذا الإعلان؟ تأكد من استلامك للمشروع كاملاً.',
+            header: 'تأكيد استلام المشروع',
+            icon: 'pi pi-check-circle',
+            acceptLabel: 'نعم، تم الاستلام',
+            rejectLabel: 'إلغاء',
+            acceptButtonStyleClass: 'bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-6 rounded-xl border-none shadow-lg shadow-blue-600/20 transition-all ml-2',
+            rejectButtonStyleClass: 'bg-red-50 text-red-600 hover:bg-red-100 font-bold py-2 px-6 rounded-xl transition-all',
+            accept: () => {
+                this.clientService.finishPost(post.id).subscribe({
+                    next: (response) => {
+                        this.showAlert('تم إنهاء الإعلان بنجاح', 'success');
+                        this.loadPost(post.id, false);
+                    },
+                    error: (err) => {
+                        console.error(err);
+                        this.showAlert('خطأ في إنهاء الإعلان. تأكد من وجود اتفاق مقبول.', 'error');
+                    }
+                });
+            }
+        });
     }
 
     submitReview() {

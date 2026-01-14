@@ -1,4 +1,4 @@
-import { Component, OnInit, inject } from '@angular/core';
+import { Component, OnInit, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators, AbstractControl, ValidationErrors } from '@angular/forms';
 import { Router } from '@angular/router';
@@ -20,6 +20,7 @@ export class OwnerRegisterComponent implements OnInit {
   totalSteps = 6; // Account, Personal, Business, Address, Files, Review
   isSubmitting = false;
   isLocating = false;
+  showSuccessPopup = signal<boolean>(false);
 
   // File storage
   profileImage: File | null = null;
@@ -253,7 +254,10 @@ export class OwnerRegisterComponent implements OnInit {
       next: (res) => {
         console.log('Owner registration success', res);
         this.isSubmitting = false;
-        this.router.navigate(['/login']);
+        this.showSuccessPopup.set(true);
+        setTimeout(() => {
+          this.router.navigate(['/login']);
+        }, 2000);
       },
       error: (err) => {
         console.error('Owner registration failed', err);

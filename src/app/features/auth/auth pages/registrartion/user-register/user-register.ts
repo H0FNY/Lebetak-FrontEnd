@@ -1,4 +1,4 @@
-import { Component, OnInit, inject } from "@angular/core";
+import { Component, OnInit, inject, signal } from "@angular/core";
 import { CommonModule } from "@angular/common";
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators, AbstractControl, ValidationErrors } from "@angular/forms";
 import { AuthService } from "../../../../../core/services/auth.service";
@@ -19,6 +19,7 @@ export class UserRegisterComponent implements OnInit {
   isSubmitted = false;
   isSubmitting = false;
   isLocating = false;
+  showSuccessPopup = signal<boolean>(false);
 
   // File storage
   profileImage: File | null = null;
@@ -224,14 +225,20 @@ export class UserRegisterComponent implements OnInit {
       Role: 'Client'
     };
 
+    this.isSubmitting = true;
     console.log("Submitting Client Registration", clientData);
 
     this.authService.registerClient(clientData).subscribe({
       next: (res) => {
+        this.isSubmitting = false;
+        this.showSuccessPopup.set(true);
         console.log('Registration success', res);
-        this.router.navigate(['/login']);
+        setTimeout(() => {
+          this.router.navigate(['/login']);
+        }, 2000);
       },
       error: (err) => {
+        this.isSubmitting = false;
         console.error('Registration failed', err);
         // Handle error display
       }

@@ -81,6 +81,8 @@ export class Login implements OnInit {
             this.router.navigate(['/admin']);
           } else if (response.role === 'Owner') {
             this.router.navigate(['/my-services']);
+          } else if (response.role === 'Worker') {
+            this.router.navigate(['/worker/profile']);
           } else {
             this.router.navigate(['/']);
           }

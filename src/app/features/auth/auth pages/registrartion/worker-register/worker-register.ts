@@ -1,4 +1,4 @@
-import { Component, OnInit, inject } from '@angular/core';
+import { Component, OnInit, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ReactiveFormsModule, FormBuilder, FormGroup, Validators, FormArray, AbstractControl, ValidationErrors } from '@angular/forms';
 import { Router, RouterModule } from '@angular/router';
@@ -17,10 +17,11 @@ import { CategoryViewDTO } from '../../../../../core/models/category.models';
 export class WorkerRegisterComponent implements OnInit {
   registerForm!: FormGroup;
   currentStep = 1;
-  totalSteps = 5; // Account, Personal, Professional, Address, Review
+  totalSteps = 6; // Account, Personal, Professional, Address, Verification, Review
   isSubmitting = false;
   submitted = false;
   isLocating = false;
+  showSuccessPopup = signal<boolean>(false);
 
   // ... (rest of properties)
 
@@ -260,8 +261,11 @@ export class WorkerRegisterComponent implements OnInit {
     this.authService.registerWorker(workerData).subscribe({
       next: (res) => {
         this.isSubmitting = false;
+        this.showSuccessPopup.set(true);
         console.log('Worker registration success', res);
-        this.router.navigate(['/login']);
+        setTimeout(() => {
+          this.router.navigate(['/login']);
+        }, 2000);
       },
       error: (err) => {
         this.isSubmitting = false;
